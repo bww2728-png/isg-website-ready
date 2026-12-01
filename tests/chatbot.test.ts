@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { respond, normalizeArabic, initialChatState, type ChatClientState } from "../lib/assistant/engine";
 import { knowledgeBase, mainChips, welcomeParagraphs } from "../lib/assistant/knowledge";
-import { services, site } from "../lib/content";
+import { services, site, toWaNumber } from "../lib/content";
 
 function fresh(): ChatClientState {
   return JSON.parse(JSON.stringify(initialChatState)) as ChatClientState;
@@ -72,11 +72,18 @@ test("pricing question returns honest pricing entry (no invented numbers)", () =
   assert.ok(!r.paragraphs.some((p) => /[\d٠-٩۰-۹]{3,}/.test(p)), "pricing must not invent numbers");
 });
 
-test("contact info question returns the 2026 email and real whatsapp", () => {
+test("contact info question returns the 2026 email and both real whatsapp numbers", () => {
   const r = respond("كيف أتواصل معكم على الواتساب؟", fresh());
   const all = r.paragraphs.join(" ");
   assert.ok(all.includes("mina.samuel@isgkw.com"));
-  assert.ok(all.includes(`wa.me/${site.whatsappNumber}`));
+  // تثبيت العدد قبل الحلقة: حلقة على مصدر فارغ تمرّ بلا أي تنفيذ.
+  assert.equal(site.whatsappNumbers.length, 2, "expected exactly the two approved whatsapp numbers");
+  for (const n of site.whatsappNumbers) {
+    assert.ok(all.includes(`wa.me/${toWaNumber(n.value)}`), `missing wa.me link for ${n.value}`);
+  }
+  // تثبيت نصّي للرابطين المعتمدين حتى لا يمرّ الاختبار بمصدر متغيّر.
+  assert.ok(all.includes("wa.me/96599638393"), "missing Kuwait wa.me link");
+  assert.ok(all.includes("wa.me/966558434757"), "missing Saudi wa.me link");
   assert.equal(site.contactEmail, "mina.samuel@isgkw.com");
 });
 

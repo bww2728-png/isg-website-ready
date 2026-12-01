@@ -15,6 +15,7 @@ import {
   team,
   values,
   ctas,
+  toWaNumber,
 } from "@/lib/content";
 
 export type ChatLink = { label: string; href: string };
@@ -188,8 +189,8 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["اتصال", "تواصل", "بريد", "هاتف", "مواعيد"],
     paragraphs: [
       `البريد الإلكتروني: ${site.contactEmail}`,
-      `الكويت: ${site.phones[0].value} · السعودية: ${site.phones[1].value}`,
-      `واتساب (قناة إضافية): wa.me/${site.whatsappNumber}`,
+      `مكالمة هاتفية: ${site.phones.map((p) => `${p.country} ${p.value}`).join(" · ")}.`,
+      `واتساب على الرقمين نفسهما: ${site.whatsappNumbers.map((n) => `wa.me/${toWaNumber(n.value)}`).join(" · ")}.`,
       `ويمكنك إرسال طلبك مباشرة من هنا: سجّل اسمك وبريدك ومرحلة شركتك عبر الشات، أو من صفحة التواصل في الموقع.`,
     ],
     links: [{ label: "صفحة التواصل", href: "/contact" }],

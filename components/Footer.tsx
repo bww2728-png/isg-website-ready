@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, services } from "@/lib/content";
+import { site, services, toWaNumber } from "@/lib/content";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 
@@ -56,18 +56,37 @@ export function Footer() {
               <Icon name="mail" size={17} />
               <span>{site.contactEmail}</span>
             </a>
-            {/* بلا aria-label: الاسم المتاح يشتق من النص الظاهر "واتساب — رقم مباشر"
-                بدل الاسم القديم الذي ذكر "ISG Advisory" ولم يحتوِ النص الظاهر (WCAG 2.5.3). */}
-            <a
-              className="contact-link flex gap-sm"
-              href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ margin: 0 }}
-            >
-              <Icon name="whatsapp" size={17} />
-              <span>واتساب — رقم مباشر</span>
-            </a>
+            {/* بلا aria-label: الاسم المتاح يشتق من النص الظاهر "واتساب <البلد>"
+                فيطابقه حرفياً (WCAG 2.5.3). رقم كل دولة مشتق من site.whatsappNumbers،
+                وصيغته لواتساب عبر toWaNumber (بلا + ولا مسافات). */}
+            {site.whatsappNumbers.map((n) => (
+              <a
+                key={n.country}
+                className="contact-link flex gap-sm"
+                href={`https://wa.me/${toWaNumber(n.value)}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ margin: 0 }}
+              >
+                <Icon name="whatsapp" size={17} />
+                <span>واتساب {n.country}</span>
+              </a>
+            ))}
+            {/* aria-label يضيف دلالة البلد للاسم المتاح (WCAG 2.4.9)؛
+                والرقم يبقى حرفياً داخل الوسم بمسافاته فيطابق الاسم المتاح النص
+                الظاهر (WCAG 2.5.3). صيغة tel: مشتقة من site.phones بلا أرقام يدوية. */}
+            {site.phones.map((p) => (
+              <a
+                key={p.country}
+                className="contact-link flex gap-sm"
+                href={`tel:${p.value.replace(/[^\d+]/g, "")}`}
+                aria-label={`هاتف ${p.country} ${p.value}`}
+                style={{ margin: 0 }}
+              >
+                <Icon name="phone" size={17} />
+                <span dir="ltr">{p.value}</span>
+              </a>
+            ))}
           </div>
         </div>
         <div className="footer-bottom">

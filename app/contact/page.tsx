@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { site } from "@/lib/content";
+import { site, toWaNumber } from "@/lib/content";
 import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
@@ -95,7 +95,7 @@ export default function ContactPage() {
               <Icon name="mail" size={22} />
             </span>
             <h3>البريد الإلكتروني</h3>
-            <p dir="ltr">{site.contactEmail}</p>
+            <p><span dir="ltr">{site.contactEmail}</span></p>
           </a>
           {/* بطاقات الهاتف: بلا aria-label — الاسم المتاح يشتق من "هاتف <البلد>" + الرقم الظاهرين. */}
           {site.phones.map((phone) => (
@@ -108,22 +108,26 @@ export default function ContactPage() {
                 <Icon name="phone" size={22} />
               </span>
               <h3>هاتف {phone.country}</h3>
-              <p dir="ltr">{phone.value}</p>
+              <p><span dir="ltr">{phone.value}</span></p>
             </a>
           ))}
-          {/* واتساب: بلا aria-label — الاسم المتاح = "واتساب تواصل عبر واتساب" وهو نفس النص الظاهر. */}
-          <a
-            className="contact-card-link"
-            href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="card-icon">
-              <Icon name="whatsapp" size={22} />
-            </span>
-            <h3>واتساب</h3>
-            <p>تواصل عبر واتساب</p>
-          </a>
+          {/* واتساب: بطاقة لكل رقم معتمد. بلا aria-label — الاسم المتاح يشتق من
+              "واتساب <البلد>" + الرقم الظاهر، فيطابق النص الظاهر (WCAG 2.5.3). */}
+          {site.whatsappNumbers.map((n) => (
+            <a
+              key={n.country}
+              className="contact-card-link"
+              href={`https://wa.me/${toWaNumber(n.value)}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="card-icon">
+                <Icon name="whatsapp" size={22} />
+              </span>
+              <h3>واتساب {n.country}</h3>
+              <p><span dir="ltr">{n.value}</span></p>
+            </a>
+          ))}
           {/* LinkedIn: بلا aria-label — الاسم المتاح = "LinkedIn ISG Advisory" وهو نفس النص الظاهر. */}
           <a
             className="contact-card-link"

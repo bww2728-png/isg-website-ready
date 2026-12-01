@@ -9,6 +9,12 @@
  */
 import type { ImageKey, TeamKey } from "./media";
 
+/** أرقام الهاتف المعتمدة من الملف التعريفي 2026 — مصدر واحد يغذّي phones وwhatsappNumbers وphoneNote. */
+const PHONE_NUMBERS = [
+  { country: "الكويت", value: "+965 9963 8393" },
+  { country: "السعودية", value: "+966 55 843 4757" },
+] as const;
+
 export const site = {
   nameAr: "بوابة الحلول المبتكرة",
   nameEn: "Business & Financial Advisory",
@@ -26,19 +32,23 @@ export const site = {
   finalPromise: "نبني شركات أقوى. ونجهز فرصاً أكثر احترافية.",
   linkedin: "https://www.linkedin.com/company/isg-advisory",
   contactEmail: "mina.samuel@isgkw.com",
-  whatsappNumber: "966502817792",
+  /** أرقام الهاتف المعتمدة — نفس مرجع PHONE_NUMBERS بلا تكرار قيم. */
+  whatsappNumbers: PHONE_NUMBERS,
   hqCity: "الكويت",
   branchCity: "الرياض",
   countryList: ["الكويت", "السعودية", "الإمارات", "قطر"],
-  phones: [
-    { country: "الكويت", value: "+965 9963 8393" },
-    { country: "السعودية", value: "+966 55 843 4757" },
-  ],
-  phoneNote:
-    "الكويت +965 9963 8393 · السعودية +966 55 843 4757 · واتساب: +966 50 281 7792 (+966502817792).",
+  phones: PHONE_NUMBERS,
+  phoneNote: `${PHONE_NUMBERS.map((p) => `${p.country} ${p.value}`).join(" · ")} · واتساب متاح على الرقمين.`,
   footerTagline: "بوابة الحلول المبتكرة — Business & Financial Advisory",
   copyright: "© ISG 2026 جميع الحقوق محفوظة.",
 } as const;
+
+/**
+ * يحوّل رقماً بصيغة العرض (+CCC XXXX XXXX) إلى صيغة wa.me بلا علامة + ولا مسافات ولا شرطات.
+ */
+export function toWaNumber(value: string): string {
+  return value.replace(/\D/g, "");
+}
 
 /** أرقام مؤكدة من الملف التعريفي 2026 — تُعرض في شريط الإحصاءات. */
 export const proofStats = [

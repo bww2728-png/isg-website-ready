@@ -2,7 +2,7 @@
  * دوال البيانات المنظمة (Schema.org) للموقع.
  * تُرجع كائنات عادية ويقوم مكوّن JsonLd بتحويلها إلى نص.
  */
-import { site } from "./content";
+import { site, toWaNumber } from "./content";
 
 export function baseUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://isg-advisory.com").replace(/\/+$/, "");
@@ -17,6 +17,15 @@ export function organizationJsonLd() {
     url: baseUrl(),
     description: site.descriptor,
     areaServed: site.countryList.map((country) => ({ "@type": "Country", name: country })),
+    contactPoint: site.whatsappNumbers.map((number) => ({
+      "@type": "ContactPoint",
+      // E.164 بلا مسافات كما تفضّله Google للأرقام الدولية.
+      telephone: `+${toWaNumber(number.value)}`,
+      contactType: "sales",
+      // نطاق تغطية خط التواصل (ISG يخدم الدول الأربع) — لا موضع الرقم الجغرافي.
+      areaServed: ["KW", "SA", "AE", "QA"],
+      availableLanguage: ["ar", "en"],
+    })),
     location: [
       {
         "@type": "PostalAddress",

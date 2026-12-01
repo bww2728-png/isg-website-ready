@@ -520,10 +520,11 @@ h2 + .section-heading p, .section-heading p.lead { color: var(--muted); }
   text-align: start;
   color: inherit;
   text-decoration: none;
+  min-width: 0;
   transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
 }
 .contact-card-link h3 { margin: 0; }
-.contact-card-link p { margin: 0; color: var(--muted, inherit); }
+.contact-card-link p { margin: 0; color: var(--muted, inherit); overflow-wrap: anywhere; }
 .contact-card-link .card-icon { margin-bottom: 0.35rem; }
 .contact-card-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
 .card.accent-top:before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 3px; background: linear-gradient(90deg, var(--gold-500), var(--gold-300, var(--gold-soft))); opacity: 0; transition: opacity var(--t-med) var(--ease); }
