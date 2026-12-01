@@ -40,7 +40,7 @@ const svg = `
   <circle cx="118" cy="118" r="64" fill="#0a2540" stroke="#c9a961" stroke-opacity="0.75" stroke-width="2.5"/>
   <text x="118" y="146" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="800">IS<tspan fill="#e8c97a">G</tspan></text>
 
-  <text x="118" y="230" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="7" fill="#c9a961">EXECUTIVE ADVISORY</text>
+  <text x="118" y="230" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="7" fill="#c9a961">BUSINESS AND FINANCIAL ADVISORY</text>
 
   <text x="118" y="380" font-family="Tahoma, Arial, sans-serif" font-size="62" font-weight="700" fill="#ffffff">بوابة الحلول المبتكرة</text>
   <text x="118" y="452" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="400" fill="#c7d4e1">نبني شركات أقوى. ونجهزها للنمو والاستثمار.</text>

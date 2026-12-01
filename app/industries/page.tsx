@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   description: confidentialityRule,
 };
 
-/** العدد مشتق من البيانات، فلا يبقى أي نص يذكر عدداً قديماً. */
-const sectorCount = `${sectors.length} قطاعاً`;
-
 export default function IndustriesPage() {
   return (
     <>
@@ -33,8 +30,8 @@ export default function IndustriesPage() {
       <Section>
         <SectionHeading
           eyebrow="التخصص"
-          title={`${sectorCount} — لا كل القطاعات`}
-          description={`عملنا في ${sectorCount}، والتدخل يُصمّم حسب الأولوية لا حسب القطاع: الأولوية تحدد أين يبدأ العمل، والقطاع يحدد شكل التنفيذ ونقاط القياس.`}
+          title="قطاعات نعمل فيها بعمق — لا كل القطاعات"
+          description="عملنا في القطاعات التالية، والتدخل يُصمّم حسب الأولوية لا حسب القطاع: الأولوية تحدد أين يبدأ العمل، والقطاع يحدد شكل التنفيذ ونقاط القياس."
         />
         <ul
           role="list"

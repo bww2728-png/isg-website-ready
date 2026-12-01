@@ -4,7 +4,7 @@ import { Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { services } from "@/lib/content";
+import { services, deliverableCategories, deliverablesNote, site } from "@/lib/content";
 import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function ServicesPage() {
 
       <div className="page-hero">
         <div className="container">
-          <span className="eyebrow">EXECUTIVE ADVISORY</span>
+          <span className="eyebrow">{site.tagline}</span>
           <h1>الخدمات</h1>
           <p className="lead">
             {`${services.length} وحدات واضحة، وكل وحدة تبيع نتيجة مختلفة. لا نبيع قائمة خدمات تقليدية. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار.`}
@@ -69,6 +69,34 @@ export default function ServicesPage() {
             </Reveal>
           ))}
         </div>
+      </Section>
+
+      {/* المخرجات — تسع فئات من الملف التعريفي 2026 (صفحة 10) بعناصرها الحرفية. */}
+      <Section id="deliverables">
+        <SectionHeading
+          eyebrow="المخرجات"
+          title="تسع فئات من المخرجات"
+          description={deliverablesNote}
+        />
+        <div className="grid-3">
+          {deliverableCategories.map((category, index) => (
+            <Reveal key={category.title} delay={(index % 3) * 70}>
+              <div className="card accent-top">
+                <span className="mini-label">فئة</span>
+                <h3>{category.title}</h3>
+                <ul className="list-check mt-4" role="list">
+                  {category.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="note mt-6">
+          المراجعة الداخلية قدرة تفصيلية ضمن خدمة الرقابة الداخلية وإدارة المخاطر.{" "}
+          <Link href="/services/internal-control#internal-audit">اطّلع على المراجعة الداخلية</Link>
+        </p>
       </Section>
 
       <Section muted>

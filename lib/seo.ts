@@ -5,6 +5,7 @@
 import { site, toWaNumber } from "./content";
 
 export function baseUrl(): string {
+  // TODO(company-confirmation): النطاق الافتراضي غير مؤكد — بريد الملف من نطاق isgkw.com. يبقى قابلاً للتجاوز عبر NEXT_PUBLIC_SITE_URL.
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://isg-advisory.com").replace(/\/+$/, "");
 }
 
@@ -22,8 +23,8 @@ export function organizationJsonLd() {
       // E.164 بلا مسافات كما تفضّله Google للأرقام الدولية.
       telephone: `+${toWaNumber(number.value)}`,
       contactType: "sales",
-      // نطاق تغطية خط التواصل (ISG يخدم الدول الأربع) — لا موضع الرقم الجغرافي.
-      areaServed: ["KW", "SA", "AE", "QA"],
+      // نطاق تغطية خط التواصل (الكويت والسعودية وقطر).
+      areaServed: ["KW", "SA", "QA"],
       availableLanguage: ["ar", "en"],
     })),
     location: [
@@ -36,7 +37,8 @@ export function organizationJsonLd() {
       {
         "@type": "PostalAddress",
         addressCountry: "SA",
-        addressLocality: "حي الياسمين، الرياض",
+        // المصدر: صفحة 18 — فرع الرياض في حي النرجس.
+        addressLocality: "حي النرجس، الرياض",
         addressRegion: "منطقة الرياض",
       },
     ],
@@ -91,11 +93,5 @@ export function serviceJsonLd(arg: {
       url: baseUrl(),
     },
     areaServed: site.countryList.map((country) => ({ "@type": "Country", name: country })),
-    offers: {
-      "@type": "Offer",
-      url: `${baseUrl()}/services/${arg.slug}`,
-      availability: "https://schema.org/InStock",
-      priceCurrency: "SAR",
-    },
   };
 }

@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { SectionHeading, ButtonLink } from "@/components/ui";
+import { SectionHeading, ButtonLink, Chip } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { services, caseStudies, professionalLimits } from "@/lib/content";
+import {
+  services,
+  caseStudies,
+  professionalLimits,
+  confidentialityRule,
+  investmentReadiness,
+  internalAudit,
+  hrRestructuring,
+} from "@/lib/content";
 import { images } from "@/lib/media";
 
 export function generateStaticParams() {
@@ -97,6 +105,13 @@ export default async function ServicePage({
               </Reveal>
             ))}
           </div>
+          {/* النطاق الرسمي للخدمة — النقاط الحرفية كما وردت في الملف التعريفي 2026 (صفحة 7). */}
+          <h3 className="mt-6">النطاق الرسمي للخدمة</h3>
+          <ul className="list-check mt-4" role="list">
+            {service.scope.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -122,84 +137,189 @@ export default async function ServicePage({
         </div>
       </section>
 
-      {service.blocks.map((block, blockIndex) => {
-        switch (block.kind) {
-          case "phases":
-            return (
-              <section key={blockIndex} className="section">
-                <div className="container">
-                  <SectionHeading eyebrow="المنهج" title={block.title} />
-                  <p className="lead">{block.intro}</p>
-                  <div className="grid-3">
-                    {block.items.map((item, index) => (
-                      <Reveal key={index} delay={index * 80}>
-                        <div className="card accent-top">
-                          <span className="number">0{index + 1}</span>
-                          <h3>{item.title}</h3>
-                          <p>{item.text}</p>
-                        </div>
+      {/* الجاهزية الاستثمارية تُعرض من investmentReadiness (صفحة 9) كي لا تتكرر المراحل والحدود مرتين. */}
+      {service.slug === "investment-readiness"
+        ? null
+        : service.blocks.map((block, blockIndex) => {
+            switch (block.kind) {
+              case "phases":
+                return (
+                  <section key={blockIndex} className="section">
+                    <div className="container">
+                      <SectionHeading eyebrow="المنهج" title={block.title} />
+                      <p className="lead">{block.intro}</p>
+                      <div className="grid-3">
+                        {block.items.map((item, index) => (
+                          <Reveal key={index} delay={index * 80}>
+                            <div className="card accent-top">
+                              <span className="number">0{index + 1}</span>
+                              <h3>{item.title}</h3>
+                              <p>{item.text}</p>
+                            </div>
+                          </Reveal>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                );
+              case "audiences":
+                return (
+                  <section key={blockIndex} className="section section-muted">
+                    <div className="container">
+                      <SectionHeading eyebrow="الفئات" title={block.title} />
+                      <div className="grid-4">
+                        {block.items.map((item, index) => (
+                          <Reveal key={index} delay={index * 70}>
+                            <div className="card">
+                              <span className="card-icon">
+                                <Icon name={index % 2 === 0 ? "user" : "gear"} size={22} />
+                              </span>
+                              <h3>{item.title}</h3>
+                              <p>{item.text}</p>
+                            </div>
+                          </Reveal>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                );
+              case "stages":
+                return (
+                  <section key={blockIndex} className="section">
+                    <div className="container">
+                      <SectionHeading eyebrow="المراحل" title={block.title} />
+                      <p className="note mb-6">{block.note}</p>
+                      <ul className="steps-list" role="list">
+                        {block.items.map((item, index) => (
+                          <li key={index}>
+                            <strong>{item.title}</strong> {item.text}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </section>
+                );
+              case "responsible":
+                return (
+                  <section key={blockIndex} className="section section-muted">
+                    <div className="container">
+                      <Reveal>
+                        <div className="quote">{block.text}</div>
                       </Reveal>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-          case "audiences":
-            return (
-              <section key={blockIndex} className="section section-muted">
-                <div className="container">
-                  <SectionHeading eyebrow="الفئات" title={block.title} />
-                  <div className="grid-4">
-                    {block.items.map((item, index) => (
-                      <Reveal key={index} delay={index * 70}>
-                        <div className="card">
-                          <span className="card-icon">
-                            <Icon name={index % 2 === 0 ? "user" : "gear"} size={22} />
-                          </span>
-                          <h3>{item.title}</h3>
-                          <p>{item.text}</p>
-                        </div>
-                      </Reveal>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-          case "stages":
-            return (
-              <section key={blockIndex} className="section">
-                <div className="container">
-                  <SectionHeading eyebrow="المراحل" title={block.title} />
-                  <p className="note mb-6">{block.note}</p>
-                  <ul className="steps-list">
-                    {block.items.map((item, index) => (
-                      <li key={index}>
-                        <strong>{item.title}</strong> {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
-            );
-          case "responsible":
-            return (
-              <section key={blockIndex} className="section section-muted">
-                <div className="container">
-                  <Reveal>
-                    <div className="quote">{block.text}</div>
+                      {service.slug === "investment-readiness" ? (
+                        <p className="note mt-6" style={{ maxWidth: "46rem" }}>
+                          {professionalLimits}
+                        </p>
+                      ) : null}
+                    </div>
+                  </section>
+                );
+              default:
+                return null;
+            }
+          })}
+
+      {/* الجاهزية الاستثمارية — تفصيل الوحدة 04: الأبعاد الستة، المراحل الخمس، مخرجات العميل، وحدود النطاق (صفحة 9). */}
+      {service.slug === "investment-readiness" ? (
+        <>
+          <section className="section section-muted">
+            <div className="container">
+              <SectionHeading eyebrow="أبعاد الجاهزية" title="ما يُقيَّم قبل عرض الشركة على المستثمر" />
+              <ul className="list-check" role="list">
+                {investmentReadiness.dimensions.map((dimension) => (
+                  <li key={dimension}>{dimension}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="section">
+            <div className="container">
+              <SectionHeading eyebrow="مراحل العمل" title="خمس مراحل بترتيب رسمي" />
+              <div className="grid-3">
+                {investmentReadiness.phases.map((phase, index) => (
+                  <Reveal key={phase.title} delay={index * 80}>
+                    <div className="card accent-top">
+                      <span className="number">0{index + 1}</span>
+                      <h3>{phase.title}</h3>
+                      <p>{phase.text}</p>
+                    </div>
                   </Reveal>
-                  {service.slug === "investment-readiness" ? (
-                    <p className="note mt-6" style={{ maxWidth: "46rem" }}>
-                      {professionalLimits}
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="section section-muted">
+            <div className="container">
+              <SectionHeading eyebrow="التسليم" title="ما تستلمه الشركة" />
+              <ul className="list-check" role="list">
+                {investmentReadiness.clientOutputs.map((output) => (
+                  <li key={output}>{output}</li>
+                ))}
+              </ul>
+              <p className="note mt-6" style={{ maxWidth: "46rem" }}>
+                {investmentReadiness.boundaries}
+              </p>
+            </div>
+          </section>
+        </>
+      ) : null}
+
+      {/* المراجعة الداخلية — قدرة تفصيلية ضمن الوحدة 05. المرساة #internal-audit إلزامية لتحويل next.config.ts. */}
+      {service.slug === "internal-control" ? (
+        <section className="section" id="internal-audit">
+          <div className="container">
+            <SectionHeading
+              eyebrow="قدرة تفصيلية"
+              title={internalAudit.title}
+              description={internalAudit.lead}
+            />
+            <p className="flex gap-sm mt-4" style={{ alignItems: "center", flexWrap: "wrap" }}>
+              <span style={{ fontWeight: 600, color: "var(--navy-800)" }}>
+                {`اعتماد المراجعة الداخلية — ${internalAudit.accreditation.country}:`}
+              </span>
+              <Chip gold>{internalAudit.accreditation.status}</Chip>
+            </p>
+            <p className="note mt-4" style={{ maxWidth: "46rem" }}>
+              {internalAudit.accreditation.text}
+            </p>
+            <div className="grid-3 mt-6">
+              {internalAudit.components.map((component, index) => (
+                <Reveal key={component.title} delay={index * 70}>
+                  <div className="card accent-top">
+                    <span className="number">0{index + 1}</span>
+                    <h3>{component.title}</h3>
+                    <p>{component.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* تأسيس الموارد البشرية — قدرة تفصيلية ضمن وحدة التدريب والتأهيل (صفحة 12). */}
+      {service.slug === "training" ? (
+        <section className="section section-muted">
+          <div className="container">
+            <SectionHeading eyebrow="قدرة تفصيلية" title="تأسيس الموارد البشرية" />
+            <p className="lead">{hrRestructuring.intro}</p>
+            <div className="grid-3 mt-6">
+              {hrRestructuring.components.map((component, index) => (
+                <Reveal key={component} delay={index * 70}>
+                  <div className="card accent-top">
+                    <span className="number">0{index + 1}</span>
+                    <p className="mt-2" style={{ fontWeight: 600, color: "var(--navy-800)" }}>
+                      {component}
                     </p>
-                  ) : null}
-                </div>
-              </section>
-            );
-          default:
-            return null;
-        }
-      })}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {relatedCases.length > 0 ? (
         <section className="section section-muted">
@@ -207,15 +327,15 @@ export default async function ServicePage({
             <SectionHeading
               eyebrow="أعمال ذات صلة"
               title="حالات مجهولة الهوية تشرح المنهجية"
-              description={relatedCases[0].note}
+              description={relatedCases[0].note ?? confidentialityRule}
             />
             <div className="grid-2">
               {relatedCases.map((cs, index) => (
                 <Reveal key={cs.slug} delay={index * 70}>
                   <Link href="/case-studies" style={{ textDecoration: "none", color: "inherit" }}>
                     <div className="card accent-top">
-                      <h3 style={{ fontSize: "1.1rem" }}>{cs.headline}</h3>
-                      <p className="mt-2" style={{ marginBottom: 0 }}>{cs.profile} — {cs.sector}</p>
+                      <h3 style={{ fontSize: "1.1rem" }}>{cs.title}</h3>
+                      <p className="mt-2" style={{ marginBottom: 0 }}>{cs.context} — {cs.sector}</p>
                     </div>
                   </Link>
                 </Reveal>

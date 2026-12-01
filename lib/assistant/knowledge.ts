@@ -11,6 +11,9 @@ import {
   sectors,
   confidentialityRule,
   caseStudies,
+  caseStudyAxes,
+  deliverableCategories,
+  internalAudit,
   insightsArticles,
   team,
   values,
@@ -72,7 +75,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
     strong: ["خدماتكم", "ماذا تقدمون", "الخدمات", "تقدمون", "تخدمون", "خدماتكم؟"],
     weak: ["خدمه", "خدمات", "عروضكم", "اعمالكم"],
     paragraphs: [
-      "نقدم ست خدمات مترابطة تغطي رحلة الشركة كاملة — أربع خدمات استشارية وتأهيلية، ووحدتا الرقابة الداخلية والمراجعة الداخلية:",
+      "نقدّم ست خدمات رسمية تغطي رحلة الشركة: الاستشارات المالية والمدير المالي الخارجي، وإعادة الهيكلة وتطوير الأعمال، والتدريب والتأهيل المؤسسي، والجاهزية الاستثمارية ودعم الصفقات، والرقابة الداخلية وإدارة المخاطر، والملف الاستثماري والجاهزية للصفقات:",
       ...services.map((s) => `${s.number} — ${s.title}: ${s.promise}`),
     ],
     links: [{ label: "كل الخدمات", href: "/services" }],
@@ -135,7 +138,6 @@ export const knowledgeBase: KnowledgeEntry[] = [
     links: [serviceLink(training.slug)],
     chips: [
       { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
-      { label: "الفئات المستهدفة؟", message: "من الفئات المستهدفة في التدريب؟" },
     ],
     details: [
       ...training.blocks
@@ -166,6 +168,38 @@ export const knowledgeBase: KnowledgeEntry[] = [
         .flatMap((b) => [b.note, ...b.items.map((i) => `${i.title}: ${i.text}`)]),
       ...investment.problems.map((p) => `${p.problem}: ${p.offer} — النتيجة: ${p.change}.`),
     ],
+  },
+  {
+    id: "service-internal-control",
+    title: services[4].title,
+    strong: ["رقابه داخليه", "اداره المخاطر", "المراجعه الداخليه", "امتثال", "ضوابط داخليه"],
+    weak: ["رقابه", "مخاطر", "سياسات", "صلاحيات", "مجلس اداره", "ملاحظات"],
+    paragraphs: [
+      `${services[4].title} — ${services[4].promise}`,
+      `النطاق: ${services[4].scope.join("، ")}.`,
+      `${internalAudit.lead}`,
+      `حالة اعتماد المراجعة الداخلية في ${internalAudit.accreditation.country}: ${internalAudit.accreditation.status} — ${internalAudit.accreditation.text}`,
+      `مكوّنات المراجعة الداخلية: ${internalAudit.components.map((c) => c.title).join("، ")}.`,
+    ],
+    links: [serviceLink(services[4].slug)],
+    chips: [
+      { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
+      { label: "حالات مشابهة", message: "هل لديكم أعمال أو دراسات حالة؟" },
+    ],
+    details: internalAudit.components.map((c) => `${c.title}: ${c.text}`),
+  },
+  {
+    id: "service-investment-file",
+    title: services[5].title,
+    strong: ["ملف استثماري", "الملف الاستثماري", "غرفه بيانات", "بيانات المستثمر", "جاهزيه للصفقات"],
+    weak: ["ملف", "مستثمر", "صفقه", "شراكه", "فحص"],
+    paragraphs: [
+      `${services[5].title} — ${services[5].promise}`,
+      `النطاق: ${services[5].scope.join("، ")}.`,
+      services[5].broader,
+    ],
+    links: [serviceLink(services[5].slug), { label: "إخلاء المسؤولية الاستثمارية", href: "/investment-disclaimer" }],
+    chips: [{ label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" }],
   },
   {
     id: "pricing",
@@ -216,9 +250,9 @@ export const knowledgeBase: KnowledgeEntry[] = [
     id: "industries",
     title: "القطاعات",
     strong: ["قطاعات", "قطاع", "مجالات", "صناعات", "تخدمون من"],
-    weak: ["صحه", "تجزئه", "اغذيه", "تقنيه", "تصنيع", "عائليه", "مستشفيات", "مطاعم"],
+    weak: ["صحه", "تجزئه", "اغذيه", "تقنيه", "تصنيع", "عائليه", "مستشفيات", "مطاعم", "منتجات طبيعيه", "اعلام", "انتاج فني"],
     paragraphs: [
-      "نعمل في ثلاثة عشر قطاعاً عملنا فيها، بتدخل يُصمّم حسب الأولوية لا حسب القطاع:",
+      "نعمل في القطاعات التالية، والتدخل يُصمّم حسب الأولوية لا حسب القطاع:",
       ...sectors.map((s) => `${s.name}: ${s.note}`),
     ],
     links: [{ label: "صفحة القطاعات", href: "/industries" }],
@@ -239,7 +273,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
     id: "team",
     title: "الفريق",
     strong: ["الفريق", "فريق العمل", "من هم", "المستشارين", "قيادات"],
-    weak: ["مينا", "احمد", "ايمن", "رئيس تنفيذي"],
+    weak: ["مينا", "احمد", "ياسمين", "ايليا", "عبدالله", "رئيس تنفيذي"],
     paragraphs: [
       "فريق ISG:",
       ...team.map((t) => `${t.name} — ${t.role}`),
@@ -253,11 +287,22 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["حالات", "خبره", "تجربه", "نتائج"],
     paragraphs: [
       confidentialityRule,
-      "لذلك نعرض حالات مجهولة الهوية تشرح المنهجية على أربعة محاور ثابتة — السياق، التحدي، تدخل ISG، والأثر:",
-      ...caseStudies.map((cs) => `${cs.sector} — ${cs.headline}`),
+      `لذلك نعرض حالات مجهولة الهوية تشرح المنهجية على أربعة محاور ثابتة — ${caseStudyAxes.join("، ")}:`,
+      ...caseStudies.map((cs) => `${cs.sector} — ${cs.title}`),
     ],
     links: [{ label: "صفحة الأعمال", href: "/case-studies" }],
     chips: [{ label: "ما خدماتكم؟", message: "ما هي خدماتكم؟" }],
+  },
+  {
+    id: "deliverables",
+    title: "المخرجات",
+    strong: ["المخرجات", "مخرجات", "تسليمات", "وش تسلمون", "ماذا تسلمون"],
+    weak: ["تقارير", "نماذج", "لوحات", "دراسات"],
+    paragraphs: [
+      "تصدر المخرجات في تسع فئات، وتُسلَّم بالعربية أو الإنجليزية وبهوية الشركة عند الطلب:",
+      ...deliverableCategories.map((c) => `${c.title}: ${c.items.join("، ")}.`),
+    ],
+    links: [{ label: "الخدمات والمخرجات", href: "/services" }],
   },
   {
     id: "articles",

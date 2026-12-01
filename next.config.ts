@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        // المراجعة الداخلية قدرة تحت «الرقابة الداخلية وإدارة المخاطر» لا خدمة مستقلة.
+        source: "/services/internal-audit",
+        destination: "/services/internal-control#internal-audit",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 function baseOrigin(): string {

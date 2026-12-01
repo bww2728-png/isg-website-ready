@@ -266,18 +266,31 @@ export type ImageKey = keyof typeof images;
  * أغلفة المقالات: مفتاح الصورة لكل مقال، والبديل صورة التدريب.
  * مفاتيح ImageKey فقط — تُقرأ عبر images[...] في الصفحات.
  */
+// أغلفة المقالات ودراسات الحالة — قيمة فريدة لكل slug، وكلها مفاتيح ImageKey موجودة.
 export const articleCovers: Record<string, ImageKey> = {
+  // المقالات (قائمة كما هي)
   "who-we-are": "about",
   "sales-growth-performance": "cfo",
   "external-cfo": "boardroom",
-  "retail-margins": "retail",
-  "food-cash-discipline": "restaurants",
-  "platform-investor-ready": "investment",
+  // دراسات الحالة الـ13 (المصدر: صفحات 13–15 من الملف)
+  "restaurants-sa": "restaurants",
+  "hospitality-equipment-kw": "kitchen",
+  "oil-gas-support-kw": "oilgas",
+  "healthcare-rehab-kw": "health",
+  "wellness-nutrition-kw": "natural",
+  "fintech-kw": "fintech",
+  "ai-business-kw": "ai",
+  "legal-services-kw": "legal",
+  "mother-baby-qa": "retail",
+  "specialty-retail-gcc": "warehouse",
+  "manufacturing-kw": "manufacturing",
+  "vending-kw": "vending",
+  "natural-products-kw": "restructuring",
 };
 
 export const articleCoverFallback: ImageKey = "training";
 
-export type TeamKey = "mina" | "ahmed-ashraf" | "ayman" | "saudi-bd" | "data";
+export type TeamKey = "mina" | "ahmed-ashraf" | "saudi-bd" | "data";
 
 /**
  * صور الفريق. ملف manifest_final.json لا يحمل بيانات ترخيص لها، لذلك تُعامل
@@ -297,16 +310,6 @@ export const teamPhotos: Record<TeamKey, SiteImage> = {
   "ahmed-ashraf": {
     path: "/team/ahmed-ashraf.webp",
     alt: "أحمد أشرف — الرئيس التنفيذي للعمليات",
-    license: "internal",
-    source: null,
-    creator: null,
-    landing: null,
-    w: 395,
-    h: 493,
-  },
-  ayman: {
-    path: "/team/ayman.webp",
-    alt: "أيمن صموئيل — مدير تطوير الأعمال",
     license: "internal",
     source: null,
     creator: null,

@@ -6,15 +6,18 @@ import {
   supportElements,
   confidentialityRule,
   caseStudyAxes,
+  philosophy,
+  challenges,
+  challengeRole,
   pillars,
   audiences,
   services,
   sectors,
   journey,
-  statements,
   deliverables,
   values,
   ctas,
+  nextSteps,
   proofStats,
   presence,
   standards,
@@ -22,7 +25,7 @@ import {
   team,
   teamScale,
 } from "@/lib/content";
-import { images, teamPhotos } from "@/lib/media";
+import { images } from "@/lib/media";
 import { Section, SectionHeading, ButtonLink, Chip } from "@/components/ui";
 import { Media, StatBand } from "@/components/Media";
 import { Icon } from "@/components/Icon";
@@ -159,11 +162,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2ب — فلسفة العمل: من التشخيص إلى التمكين (المصدر: صفحتان 1 و2) */}
+      <Section id="philosophy">
+        <SectionHeading
+          eyebrow="فلسفتنا"
+          title="من التشخيص إلى التمكين"
+          description="نبني الشركة من مصدر المشكلة، ثم ننقل القدرة إلى فريقها حتى تستمر بعدنا."
+        />
+        <div className="grid-4">
+          {philosophy.map((step, index) => (
+            <Reveal key={step.title} delay={index * 80}>
+              <div className="card accent-top">
+                <span className="number">0{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* 3 — القطاعات: شبكة من بيانات sectors فقط */}
       <Section id="sectors">
         <SectionHeading
           eyebrow="التخصص"
-          title={`${sectors.length} قطاعاً نعمل فيها بعمق — لا كل القطاعات`}
+          title="قطاعات نعمل فيها بعمق — لا كل القطاعات"
           description="لكل قطاع مؤشراته وهوامشه ودورة تحقّقه من النقد؛ نبدأ من هذه التفاصيل لا من قائمة عامة."
         />
         <div style={sectorGrid}>
@@ -194,6 +217,25 @@ export default function Home() {
             </ButtonLink>
           </div>
         </Reveal>
+      </Section>
+
+      {/* 3ب — التحديات التي نراها ودور ISG في العملية (المصدر: صفحة 5) */}
+      <Section id="challenges" muted>
+        <SectionHeading
+          eyebrow="التحديات"
+          title="ما نراه في الشركات قبل أن نبدأ"
+        />
+        <div className="grid-2">
+          {challenges.map((item, index) => (
+            <Reveal key={item.title} delay={index * 70}>
+              <div className="card">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="lead mt-6" style={{ maxWidth: "52rem" }}>{challengeRole}</p>
       </Section>
 
       {/* 4 — الخدمات: صورة + رقم + وعد لكل وحدة خدمية */}
@@ -334,38 +376,22 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 8 — النبرة والقيمة */}
+      {/* 8 — القيمة: ما يخرج به العميل من كل تقرير */}
       <Section muted>
-        <SectionHeading eyebrow="النبرة" title="لغة تنفيذية تعكس الثقة، لا الاستعراض" />
-        <div className="grid-4">
-          {statements.map((statement, index) => (
-            <Reveal key={statement.title} delay={index * 90}>
-              <div className="card">
-                <span className="card-icon">
-                  <Icon name={index % 2 === 0 ? "document" : "chart"} size={22} />
-                </span>
-                <h3>{statement.title}</h3>
-                <p>{statement.text}</p>
+        <SectionHeading
+          eyebrow="القيمة"
+          title="لا تكتفي تقاريرنا بوصف ما حدث؛ بل توضح القرار المطلوب بعده"
+        />
+        <div className="grid-3">
+          {deliverables.map((item, index) => (
+            <Reveal key={item.title} delay={index * 90}>
+              <div className="card accent-top">
+                <span className="number">0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
             </Reveal>
           ))}
-        </div>
-        <div style={{ marginTop: "clamp(2.5rem, 5vw, 4rem)" }}>
-          <SectionHeading
-            eyebrow="القيمة"
-            title="لا تكتفي تقاريرنا بوصف ما حدث؛ بل توضح القرار المطلوب بعده"
-          />
-          <div className="grid-3">
-            {deliverables.map((item, index) => (
-              <Reveal key={item.title} delay={index * 90}>
-                <div className="card accent-top">
-                  <span className="number">0{index + 1}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </Section>
 
@@ -434,7 +460,7 @@ export default function Home() {
                 نفسها في كل موقع.
               </p>
             </div>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.85rem" }}>
+            <ul role="list" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.85rem" }}>
               {presence.map((item) => (
                 <li
                   key={item.city}
@@ -456,7 +482,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 11 — الفريق: ثلاثة قيادات + سطر حجم الفريق */}
+      {/* 11 — الفريق: خمس قيادات + سطر حجم الفريق */}
       <Section id="team" muted>
         <SectionHeading eyebrow="الفريق" title="من يقود المهمة" description={teamScale} />
         <div style={teamGrid}>
@@ -466,11 +492,22 @@ export default function Home() {
                 className="card"
                 style={{ padding: 0, height: "100%", display: "flex", flexDirection: "column" }}
               >
-                <Media
-                  image={teamPhotos[member.photo]}
-                  ratio="4/5"
-                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px"
-                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    aspectRatio: "4/5",
+                    display: "grid",
+                    placeItems: "center",
+                    background:
+                      "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
+                    color: "var(--gold-soft, #e8d9a8)",
+                    fontSize: "2rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  {member.initials}
+                </div>
                 <div style={{ padding: "1.15rem 1.3rem 1.35rem" }}>
                   <h3>{member.name}</h3>
                   <span className="mini-label">{member.role}</span>
@@ -519,6 +556,16 @@ export default function Home() {
             <div>
               <h2>{ctas.evaluate}</h2>
               <p>ابدأ بحوار أول يتحول إلى نقطة بداية عملية: قرار أو أولوية أو مسار جاهزية واضح.</p>
+              <ol role="list" style={{ margin: "0.75rem 0 1rem", paddingInlineStart: "1.2rem", listStyle: "none", display: "grid", gap: "0.35rem" }}>
+                {nextSteps.map((step, index) => (
+                  <li key={step.title}>
+                    <span aria-hidden="true" style={{ color: "var(--gold-soft)", fontWeight: 700, marginInlineEnd: "0.4rem" }}>
+                      0{index + 1}
+                    </span>
+                    {step.title}
+                  </li>
+                ))}
+              </ol>
             </div>
             <div className="actions" style={{ marginTop: 0 }}>
               <ButtonLink href="/contact" icon="arrow-left">

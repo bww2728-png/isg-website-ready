@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Chip, Section, SectionHeading } from "@/components/ui";
-import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
@@ -16,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 const axisLabels = caseStudyAxes;
+
+/** وصف مشتق حرفياً من محاور دراسات الحالة الحالية في المصدر. */
+const axesDescription = `كل حالة تُعرض على المحاور الأربعة نفسها: ${caseStudyAxes.join("، ")} — كما نراجع عملنا دائماً.`;
 
 export default function CaseStudiesPage() {
   return (
@@ -42,20 +44,24 @@ export default function CaseStudiesPage() {
         <SectionHeading
           eyebrow="دراسات الحالة"
           title="حالات مجهولة الهوية بمنهج موحد"
-          description="كل حالة تُعرض على المحاور الأربعة نفسها: السياق، التحدي، تدخل ISG، والأثر — كما نراجع عملنا دائماً."
+          description={axesDescription}
         />
         <div className="grid-3">
           {caseStudies.map((cs, index) => (
             <Reveal key={cs.slug} delay={(index % 3) * 80}>
-              <div className="card accent-top">
+              <div className="card accent-top" style={{ height: "100%" }}>
                 <div className="flex" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}>
-                  <span className="card-icon">
-                    <Icon name="layers" size={22} />
-                  </span>
+                  <span className="number" style={{ marginBottom: 0 }}>{cs.number}</span>
                   <Chip>{cs.sector}</Chip>
                 </div>
-                <h3 style={{ fontSize: "1.1rem" }}>{cs.headline}</h3>
-                <p className="note mt-2" style={{ marginBottom: 0 }}>{cs.profile}</p>
+                <h3 style={{ fontSize: "1.1rem" }}>{cs.title}</h3>
+                <p className="note mt-2" style={{ marginBottom: 0 }}>{cs.context}</p>
+                <p className="note mt-2" style={{ marginBottom: 0 }}>{cs.country}</p>
+                {cs.status === "preliminary" ? (
+                  <div className="mt-2">
+                    <Chip gold>مشروع جديد — نطاق أولي</Chip>
+                  </div>
+                ) : null}
               </div>
             </Reveal>
           ))}
@@ -67,9 +73,14 @@ export default function CaseStudiesPage() {
         return (
           <Section key={cs.slug} muted={index % 2 === 1}>
             <Reveal>
+              {cs.status === "preliminary" ? (
+                <div style={{ marginBottom: "0.75rem" }}>
+                  <Chip gold>مشروع جديد — نطاق أولي</Chip>
+                </div>
+              ) : null}
               <SectionHeading
-                eyebrow={`${cs.sector} — ${cs.profile}`}
-                title={cs.headline}
+                eyebrow={`${cs.sector} — ${cs.country}`}
+                title={cs.title}
               />
             </Reveal>
             <Reveal>
@@ -100,7 +111,7 @@ export default function CaseStudiesPage() {
                 <div className="card">
                   <span className="mini-label">{axisLabels[2]}</span>
                   <ul style={{ margin: "0.75rem 0 0", paddingRight: "1.1rem", color: "var(--muted)" }}>
-                    {cs.intervention.map((item, i) => (
+                    {cs.workPerformed.map((item, i) => (
                       <li key={i} style={{ marginBottom: "0.5rem" }}>{item}</li>
                     ))}
                   </ul>
@@ -109,17 +120,13 @@ export default function CaseStudiesPage() {
               <Reveal delay={210}>
                 <div className="card">
                   <span className="mini-label">{axisLabels[3]}</span>
-                  <ul style={{ margin: "0.75rem 0 0", paddingRight: "1.1rem", color: "var(--muted)" }}>
-                    {cs.impact.map((item, i) => (
-                      <li key={i} style={{ marginBottom: "0.5rem" }}>{item}</li>
-                    ))}
-                  </ul>
+                  <p className="mt-2" style={{ marginBottom: 0, color: "var(--muted)" }}>{cs.result}</p>
                 </div>
               </Reveal>
             </div>
             <Reveal>
               <p className="note mt-4">
-                {cs.note}
+                {cs.note ?? confidentialityRule}
                 {service ? (
                   <>
                     {" — الخدمة المرتبطة: "}

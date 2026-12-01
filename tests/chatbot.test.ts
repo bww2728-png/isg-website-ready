@@ -34,7 +34,22 @@ test("knowledge base: unique ids, non-empty paragraphs, valid links", () => {
 test("welcome: empty message returns welcome text and main chips", () => {
   const r = respond("", fresh());
   assert.deepEqual(r.paragraphs, welcomeParagraphs);
-  assert.ok(r.chips?.length && r.chips.length === mainChips.length);
+  assert.deepEqual(r.chips, mainChips);
+});
+
+test("thanks: returns the fixed appreciation reply with main chips", () => {
+  const r = respond("شكرا", fresh());
+  assert.deepEqual(r.paragraphs, ["على الرحب والسعة. هل من شيء آخر أساعدك فيه؟"]);
+  assert.deepEqual(r.chips, mainChips);
+  assert.equal(r.state.lead.step, "idle");
+  assert.equal(r.submit, undefined);
+});
+
+test("cancel outside the lead flow returns the welcome message", () => {
+  const r = respond("إلغاء", fresh());
+  assert.deepEqual(r.paragraphs, welcomeParagraphs);
+  assert.deepEqual(r.chips, mainChips);
+  assert.equal(r.state.lead.step, "idle");
 });
 
 test("greeting variants return welcome", () => {
@@ -55,10 +70,17 @@ test("services question lists every service from content.ts, from multiple phras
 });
 
 test("CFO question matches CFO service with normalized spelling", () => {
-  const r1 = respond("ما هو الـ CFO الخارجي؟", fresh());
-  assert.ok(r1.paragraphs.some((p) => p.includes("CFO")));
-  const r2 = respond("محتاج مدير مالي جزئي", fresh());
-  assert.ok(r2.paragraphs.some((p) => p.includes("CFO")));
+  const cfo = services.find((s) => s.slug === "cfo");
+  if (!cfo) throw new Error("expected the cfo service in lib/content.ts");
+  for (const msg of ["ما هو الـ CFO الخارجي؟", "محتاج مدير مالي جزئي"]) {
+    const r = respond(msg, fresh());
+    const first = r.paragraphs[0] ?? "";
+    assert.equal(first, `${cfo.title} — ${cfo.promise}`, `official CFO heading mismatch for: ${msg}`);
+    assert.ok(
+      r.paragraphs.some((p) => p.includes(cfo.title)),
+      `missing the full official CFO title "${cfo.title}" for: ${msg}`,
+    );
+  }
 });
 
 test("restructuring question matches its service", () => {
@@ -135,6 +157,16 @@ test("lead flow: happy path reaches submit with correct data", () => {
   assert.equal(s5.submit?.email, "owner@company.com");
   assert.equal(s5.submit?.stage, "شركة قائمة");
   assert.equal(s5.state.lead.step, "idle");
+});
+
+test("lead flow: a one-character name is rejected without advancing", () => {
+  const state1 = startLead();
+  const s2 = respond("م", state1);
+  assert.equal(s2.state.lead.step, "name", "the flow must stay on the name step");
+  assert.equal(s2.state.lead.name, undefined, "no name must be stored");
+  assert.equal(s2.submit, undefined);
+  assert.deepEqual(s2.paragraphs, ["يرجى كتابة اسمك الكريم (حرفان على الأقل)."]);
+  assert.deepEqual(s2.chips, [{ label: "إلغاء", message: "إلغاء" }]);
 });
 
 test("lead flow: invalid email is rejected without advancing", () => {

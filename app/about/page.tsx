@@ -3,17 +3,23 @@ import { Chip, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { images, teamPhotos } from "@/lib/media";
+import { images } from "@/lib/media";
 import {
   journey,
+  mission,
   pillars,
   presence,
   professionalLimits,
+  reasons,
   site,
   standards,
+  stakeholders,
   team,
+  teamModels,
   teamScale,
   values,
+  vision,
+  withdrawPrinciple,
 } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -33,6 +39,40 @@ export default function AboutPage() {
           <p className="lead">{site.positioning}</p>
         </div>
       </div>
+
+      {/* الرؤية والرسالة — المصدر: صفحة 3 من الملف التعريفي 2026 (نصّان رسميان) */}
+      <Section muted>
+        <SectionHeading eyebrow="الاتجاه" title="الرؤية والرسالة" />
+        <div className="grid-2" style={{ alignItems: "start", gap: "1.5rem" }}>
+          <Reveal>
+            <div className="card accent-top" style={{ height: "100%" }}>
+              <h3 style={{ marginTop: 0 }}>رؤيتنا</h3>
+              <p style={{ marginBottom: 0 }}>{vision}</p>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="card accent-top" style={{ height: "100%" }}>
+              <h3 style={{ marginTop: 0 }}>رسالتنا</h3>
+              <p style={{ marginBottom: 0 }}>{mission}</p>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* أصحاب المصلحة — المصدر: صفحة 4 من الملف التعريفي 2026 */}
+      <Section>
+        <SectionHeading eyebrow="أصحاب المصلحة" title="لمن نعمل" />
+        <div className="grid-3">
+          {stakeholders.map((item, index) => (
+            <Reveal key={item.title} delay={index * 80}>
+              <div className="card">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
 
       <Section>
         <SectionHeading eyebrow="الرسالة" title="شريك تنفيذي، لا مزود خدمات" />
@@ -80,7 +120,12 @@ export default function AboutPage() {
                   style={{ padding: "0.85rem 0", borderTop: "1px solid var(--line)" }}
                 >
                   <dt style={{ fontWeight: 700, color: "var(--navy-800)" }}>{item.city}</dt>
-                  <dd style={{ margin: "0.2rem 0 0", color: "var(--muted)" }}>{item.role}</dd>
+                  <dd style={{ margin: "0.2rem 0 0", color: "var(--muted)" }}>
+                    {item.role}
+                    <span className="note" style={{ display: "block", marginTop: "0.15rem" }}>
+                      {item.status}
+                    </span>
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -98,16 +143,35 @@ export default function AboutPage() {
           {team.map((member, index) => (
             <Reveal key={member.name} delay={index * 80}>
               <div className="card" style={{ padding: 0 }}>
-                <Media
-                  image={teamPhotos[member.photo]}
-                  ratio="4/5"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 373px"
-                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    aspectRatio: "4/5",
+                    display: "grid",
+                    placeItems: "center",
+                    background:
+                      "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
+                    color: "var(--gold-soft, #e8d9a8)",
+                    fontSize: "2rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  {member.initials}
+                </div>
                 <div style={{ padding: "1.2rem 1.3rem 1.4rem" }}>
                   <h3 style={{ marginTop: 0 }}>{member.name}</h3>
                   <span className="mini-label">{member.role}</span>
                   <p className="note mt-2" style={{ marginBottom: 0 }}>
                     {member.city} · {member.experience} خبرة
+                  </p>
+                  {/* التركيز المهني — المصدر: صفحة 16 */}
+                  <p className="note mt-2" style={{ marginBottom: 0 }}>
+                    {member.focus.join(" · ")}
+                  </p>
+                  {/* نبذة القيادة — المصدر: صفحة 16 */}
+                  <p className="note mt-4" style={{ marginBottom: 0 }}>
+                    {member.bio}
                   </p>
                 </div>
               </div>
@@ -115,6 +179,29 @@ export default function AboutPage() {
           ))}
         </div>
         <p className="note mt-8">{teamScale}</p>
+      </Section>
+
+      {/* نماذج العمل مع الفريق ومبدأ الانسحاب — المصدر: صفحة 6 */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="العمل مع الفريق"
+          title="نماذج العمل مع الفريق"
+          description="نبدأ من حالة الفريق القائم: نبني القدرة أو نؤهّلها، ونغادر حين تصبح قادرة على الاستمرار وحدها."
+        />
+        <div className="grid-3">
+          {teamModels.map((model, index) => (
+            <Reveal key={model.title} delay={index * 90}>
+              <div className="card accent-top" style={{ height: "100%" }}>
+                <span className="number">0{index + 1}</span>
+                <h3>{model.title}</h3>
+                <p>{model.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <blockquote className="quote mt-6" style={{ margin: "1.5rem 0 0" }}>
+          {withdrawPrinciple}
+        </blockquote>
       </Section>
 
       <Section muted id="methodology" className="anchor">
@@ -160,6 +247,24 @@ export default function AboutPage() {
               <div className="card">
                 <h3>{value.title}</h3>
                 <p className="note mt-2">{value.evidence}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* لماذا يعملون معنا — المصدر: صفحة 17 من الملف التعريفي 2026 */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="لماذا ISG"
+          title="أربعة أسباب تجعل الشركات تعمل معنا"
+        />
+        <div className="grid-2">
+          {reasons.map((item, index) => (
+            <Reveal key={item.title} delay={index * 70}>
+              <div className="card">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
             </Reveal>
           ))}
