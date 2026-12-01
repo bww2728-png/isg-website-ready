@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { images } from "@/lib/media";
 import {
+  experienceCountries,
   journey,
   mission,
   pillars,
@@ -75,7 +76,7 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="الرسالة" title="شريك تنفيذي، لا مزود خدمات" />
+        <SectionHeading eyebrow="الرسالة" title="شريك تنفيذي، لا توصيات نظرية" />
         <div className="grid-2" style={{ alignItems: "center", gap: "2rem" }}>
           <Reveal>
             <Media
@@ -99,8 +100,8 @@ export default function AboutPage() {
       <Section muted>
         <SectionHeading
           eyebrow="الحضور"
-          title="مقر وفرع ومشاريع قائمة"
-          description="العمل يجري من ثلاث نقاط، ولكل نقطة دور محدد في التغطية."
+          title="مقر وفرع قيد الافتتاح ومشاريع قائمة"
+          description="ثلاث نقاط حضور معلنة، ولكل نقطة دور محدد."
         />
         <div className="grid-2" style={{ alignItems: "center", gap: "2rem" }}>
           <Reveal>
@@ -129,6 +130,10 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
+            <p className="note mt-4">
+              نقاط الحضور أعلاه هي المواقع المعلنة. أما دول نماذج أعمالنا وخبراتنا فهي{" "}
+              {experienceCountries.join("، ")}.
+            </p>
           </Reveal>
         </div>
       </Section>

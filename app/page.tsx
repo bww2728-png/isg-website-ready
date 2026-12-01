@@ -24,6 +24,7 @@ import {
   professionalLimits,
   team,
   teamScale,
+  experienceCountries,
 } from "@/lib/content";
 import { images } from "@/lib/media";
 import { Section, SectionHeading, ButtonLink, Chip } from "@/components/ui";
@@ -155,10 +156,19 @@ export default function Home() {
                   <span className="mini-label">الحضور</span>
                   <h3 style={{ fontSize: "1.05rem", margin: "0 0 0.3rem" }}>{item.city}</h3>
                   <p style={{ fontSize: "0.9rem" }}>{item.role}</p>
+                  {item.status !== "قائم" ? (
+                    <p className="note" style={{ fontSize: "0.82rem", marginBottom: 0 }}>
+                      {item.status}
+                    </p>
+                  ) : null}
                 </div>
               </Reveal>
             ))}
           </div>
+          <p className="note" style={{ marginTop: "0.9rem" }}>
+            نقاط الحضور أعلاه هي المواقع المعلنة. أما دول نماذج أعمالنا وخبراتنا فهي{" "}
+            {experienceCountries.join("، ")}.
+          </p>
         </div>
       </section>
 
@@ -399,7 +409,7 @@ export default function Home() {
       <Section>
         <SectionHeading
           eyebrow="لماذا تثق بنا"
-          title="الثقة والسرية جزء من المنتج"
+          title="السرية أساس كل علاقة عمل"
           description={confidentialityRule}
         />
         <Reveal>

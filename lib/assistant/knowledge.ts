@@ -10,6 +10,8 @@ import {
   audiences,
   sectors,
   confidentialityRule,
+  presence,
+  experienceCountries,
   caseStudies,
   caseStudyAxes,
   deliverableCategories,
@@ -67,6 +69,21 @@ export const knowledgeBase: KnowledgeEntry[] = [
     details: [
       site.coreMessage,
       `قيم العمل لدينا: ${values.map((v) => v.title).join("، ")}.`,
+    ],
+  },
+  {
+    id: "presence",
+    title: "الحضور الجغرافي",
+    strong: ["حضور", "فروع", "فرع", "مقر", "اين تتواجدون", "وين تتواجدون", "مكاتب", "الرياض", "النرجس"],
+    weak: ["قطر", "الكويت", "السعودية", "الامارات"],
+    paragraphs: [
+      `نقاط الحضور المعلنة: ${presence.map((p) => `${p.city} — ${p.role} (${p.status})`).join(" · ")}.`,
+      `دول نماذج أعمالنا وخبراتنا — وليست نقاط حضور — هي: ${experienceCountries.join("، ")}.`,
+    ],
+    links: [{ label: "عن ISG", href: "/about" }],
+    chips: [
+      { label: "ما خدماتكم؟", message: "ما هي خدماتكم؟" },
+      { label: "كيف أتواصل معكم؟", message: "كيف أتواصل معكم؟" },
     ],
   },
   {
