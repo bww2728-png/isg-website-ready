@@ -101,7 +101,7 @@ export default function ContactForm() {
           aria-describedby={errors.name ? "contact-name-error" : undefined}
           onChange={(event) => setField("name", event.target.value)}
         />
-        {errors.name ? <p className="form-error" id="contact-name-error">{errors.name}</p> : null}
+        {errors.name ? <p className="form-error" role="alert" id="contact-name-error">{errors.name}</p> : null}
       </div>
 
       <div className={`field${errors.email ? " invalid" : ""}`}>
@@ -119,7 +119,7 @@ export default function ContactForm() {
           aria-describedby={errors.email ? "contact-email-error" : undefined}
           onChange={(event) => setField("email", event.target.value)}
         />
-        {errors.email ? <p className="form-error" id="contact-email-error">{errors.email}</p> : null}
+        {errors.email ? <p className="form-error" role="alert" id="contact-email-error">{errors.email}</p> : null}
       </div>
 
       <div className={`field${errors.stage ? " invalid" : ""}`}>
@@ -140,7 +140,7 @@ export default function ContactForm() {
             </option>
           ))}
         </select>
-        {errors.stage ? <p className="form-error" id="contact-stage-error">{errors.stage}</p> : null}
+        {errors.stage ? <p className="form-error" role="alert" id="contact-stage-error">{errors.stage}</p> : null}
       </div>
 
       <div className="field">
@@ -175,18 +175,22 @@ export default function ContactForm() {
         />
       </div>
 
-      <label className={`check${errors.consent ? " invalid" : ""}`}>
+      <label className={`check${errors.consent ? " invalid" : ""}`} htmlFor="contact-consent">
         <input
+          id="contact-consent"
           type="checkbox"
           name="consent"
           checked={fields.consent}
+          aria-required="true"
+          aria-invalid={errors.consent ? "true" : "false"}
+          aria-describedby={errors.consent ? "contact-consent-error" : undefined}
           onChange={(event) => setField("consent", event.target.checked)}
         />
         <span>
           أوافق على معالجة بياناتي وفق <Link href="/privacy-policy">سياسة الخصوصية</Link>.
         </span>
       </label>
-      {errors.consent ? <p className="form-error">{errors.consent}</p> : null}
+      {errors.consent ? <p className="form-error" role="alert" id="contact-consent-error">{errors.consent}</p> : null}
 
       <button type="submit" className="button button-primary" disabled={status === "loading"}>
         {status === "loading" ? "جارٍ الإرسال..." : "اطلب جلسة تشخيصية"}

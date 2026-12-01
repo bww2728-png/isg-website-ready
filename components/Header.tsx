@@ -27,7 +27,7 @@ export function Header() {
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <div className="container">
         <nav className="nav" aria-label="التنقل الرئيسي">
-          <Logo />
+          <Logo priority />
           <div className="nav-links">
             {navLinks.map((link) => {
               const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);

@@ -16,7 +16,21 @@ export function organizationJsonLd() {
     alternateName: site.shortcut,
     url: baseUrl(),
     description: site.descriptor,
-    areaServed: { "@type": "Country", name: "السعودية" },
+    areaServed: site.countryList.map((country) => ({ "@type": "Country", name: country })),
+    location: [
+      {
+        "@type": "PostalAddress",
+        addressCountry: "KW",
+        addressLocality: site.hqCity,
+        addressRegion: site.hqCity,
+      },
+      {
+        "@type": "PostalAddress",
+        addressCountry: "SA",
+        addressLocality: "حي الياسمين، الرياض",
+        addressRegion: "منطقة الرياض",
+      },
+    ],
     sameAs: [site.linkedin],
   };
 }
@@ -32,7 +46,7 @@ export function financialServiceJsonLd() {
       name: site.nameAr,
       url: baseUrl(),
     },
-    areaServed: { "@type": "Country", name: "السعودية" },
+    areaServed: site.countryList.map((country) => ({ "@type": "Country", name: country })),
   };
 }
 
@@ -67,7 +81,7 @@ export function serviceJsonLd(arg: {
       name: site.nameAr,
       url: baseUrl(),
     },
-    areaServed: { "@type": "Country", name: "السعودية" },
+    areaServed: site.countryList.map((country) => ({ "@type": "Country", name: country })),
     offers: {
       "@type": "Offer",
       url: `${baseUrl()}/services/${arg.slug}`,

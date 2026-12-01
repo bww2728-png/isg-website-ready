@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { respond, normalizeArabic, initialChatState, type ChatClientState } from "../lib/assistant/engine";
 import { knowledgeBase, mainChips, welcomeParagraphs } from "../lib/assistant/knowledge";
+import { services, site } from "../lib/content";
 
 function fresh(): ChatClientState {
   return JSON.parse(JSON.stringify(initialChatState)) as ChatClientState;
@@ -43,10 +44,13 @@ test("greeting variants return welcome", () => {
   }
 });
 
-test("services question matches services entry from multiple phrasings", () => {
+test("services question lists every service from content.ts, from multiple phrasings", () => {
   for (const msg of ["ما هي خدماتكم؟", "وش تقدمون؟", "اي الخدمات متوفرة؟"]) {
     const r = respond(msg, fresh());
-    assert.ok(r.paragraphs.some((p) => p.includes("أربع خدمات")), `failed for: ${msg}`);
+    const all = r.paragraphs.join(" ");
+    for (const service of services) {
+      assert.ok(all.includes(service.title), `missing "${service.title}" for: ${msg}`);
+    }
   }
 });
 
@@ -65,14 +69,15 @@ test("restructuring question matches its service", () => {
 test("pricing question returns honest pricing entry (no invented numbers)", () => {
   const r = respond("كم تكلفة خدماتكم؟", fresh());
   assert.ok(r.paragraphs.some((p) => p.includes("جلسة تشخيص")));
-  assert.ok(!r.paragraphs.some((p) => /\d{3,}/.test(p)), "pricing must not invent numbers");
+  assert.ok(!r.paragraphs.some((p) => /[\d٠-٩۰-۹]{3,}/.test(p)), "pricing must not invent numbers");
 });
 
-test("contact info question returns real email and whatsapp", () => {
+test("contact info question returns the 2026 email and real whatsapp", () => {
   const r = respond("كيف أتواصل معكم على الواتساب؟", fresh());
   const all = r.paragraphs.join(" ");
-  assert.ok(all.includes("Info@isgkw.com"));
-  assert.ok(all.includes("wa.me/966502817792"));
+  assert.ok(all.includes("mina.samuel@isgkw.com"));
+  assert.ok(all.includes(`wa.me/${site.whatsappNumber}`));
+  assert.equal(site.contactEmail, "mina.samuel@isgkw.com");
 });
 
 test("assessment question matches tool entry", () => {

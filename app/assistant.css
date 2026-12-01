@@ -3,8 +3,8 @@
 .chat-root {
   position: fixed;
   bottom: 1.25rem;
+  /* منطقي فقط: وجود left مع inset-inline-start يمدّ العنصر بعرض الشاشة في RTL (1.3.1) */
   inset-inline-start: 1.25rem;
-  left: 1.25rem;
   z-index: 9999;
   font-family: var(--font-sans), sans-serif;
 }
@@ -77,7 +77,7 @@
   bottom: 74px;
   left: 0;
   background: var(--surface, #fff);
-  color: var(--text, #172331);
+  color: var(--ink);
   border: 1px solid var(--border, #e5eaf0);
   border-radius: 14px 14px 14px 4px;
   padding: 0.7rem 1rem;
@@ -113,7 +113,7 @@
   margin: -0.3rem -0.3rem -0.3rem 0;
 }
 .chat-bubble-close:hover { color: #ef4444; }
-.chat-bubble-close:focus-visible { outline: 2px solid var(--gold, #c9a961); outline-offset: 2px; border-radius: 4px; }
+.chat-bubble-close:focus-visible { outline: 3px solid var(--focus-ring, #0a2540); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo, rgba(255, 255, 255, 0.95)); border-radius: 4px; }
 
 @keyframes chat-bubble-in {
   from { opacity: 0; transform: translateY(6px) scale(0.96); }
@@ -134,7 +134,6 @@
   position: absolute;
   bottom: 72px;
   inset-inline-start: 0;
-  left: 0;
   width: min(380px, calc(100vw - 2rem));
   height: min(560px, calc(100vh - 8rem));
   background: var(--surface, #fff);
@@ -199,7 +198,7 @@
 .chat-msg-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
 .chat-link {
   font-size: 0.8rem;
-  color: var(--gold, #c9a961);
+  color: var(--gold-text, #8a6d2f); /* 4.87:1 فاتح / 10.3:1 داكن */
   text-decoration: none;
   font-weight: 600;
   border: 1px solid var(--gold, #c9a961);
@@ -234,10 +233,10 @@
   font-size: 0.88rem;
   font-family: inherit;
   background: var(--background, #f6f8fa);
-  color: var(--text, #172331);
+  color: var(--ink);
   min-width: 0;
 }
-.chat-input:focus { outline: 2px solid var(--gold, #c9a961); outline-offset: 1px; border-color: transparent; }
+.chat-input:focus { outline: 3px solid var(--focus-ring, #0a2540); outline-offset: 1px; border-color: var(--focus-ring, #0a2540); }
 .chat-send {
   border: none;
   border-radius: 12px;
@@ -253,7 +252,7 @@
 .chat-send:disabled { opacity: 0.5; cursor: default; }
 .chat-send:focus-visible { outline: 2px solid #0a2540; outline-offset: 2px; }
 
-.chat-error-note { color: #b45309; font-size: 0.78rem; margin: 0.4rem 0 0; }
+.chat-error-note { color: var(--danger, #b3261e); font-size: 0.78rem; margin: 0.4rem 0 0; }
 
 @media (max-width: 480px) {
   .chat-panel {
@@ -261,7 +260,6 @@
     height: min(70vh, 520px);
     bottom: 70px;
     inset-inline-start: 0;
-    left: 0;
   }
-  .chat-root { bottom: 1rem; left: 1rem; }
+  .chat-root { bottom: 1rem; inset-inline-start: 1rem; }
 }

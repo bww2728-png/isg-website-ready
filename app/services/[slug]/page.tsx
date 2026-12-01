@@ -4,9 +4,11 @@ import Link from "next/link";
 import { SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { services, caseStudies } from "@/lib/content";
+import { services, caseStudies, professionalLimits } from "@/lib/content";
+import { images } from "@/lib/media";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -68,6 +70,16 @@ export default async function ServicePage({
             </ButtonLink>
           </div>
         </div>
+      </div>
+
+      {/* صورة الوحدة أعلى المحتوى — priority مسموح هنا فقط: أول صورة في الصفحة (LCP). */}
+      <div className="container" style={{ marginTop: "clamp(1.5rem, 3vw, 2.5rem)" }}>
+        <Media
+          image={images[service.image]}
+          ratio="16/9"
+          priority
+          sizes="(max-width: 1200px) 100vw, 1160px"
+        />
       </div>
 
       <section className="section">
@@ -176,6 +188,11 @@ export default async function ServicePage({
                   <Reveal>
                     <div className="quote">{block.text}</div>
                   </Reveal>
+                  {service.slug === "investment-readiness" ? (
+                    <p className="note mt-6" style={{ maxWidth: "46rem" }}>
+                      {professionalLimits}
+                    </p>
+                  ) : null}
                 </div>
               </section>
             );

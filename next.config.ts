@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 
+// 'unsafe-eval' يُضاف في التطوير فقط لأن محمّل HMR في `next dev` يستخدم eval؛
+// CSP الإنتاج يبقى بلا unsafe-eval كما هو.
+const isDev = process.env.NODE_ENV !== "production";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "standalone",
   outputFileTracingRoot: __dirname,
+  images: {
+    // الشعار يستخدم quality={90} — يجب إدراج القيم المسموحة وإلا حذّر Next وسيكسر في Next 16
+    qualities: [75, 90],
+  },
   async headers() {
     return [
       {
@@ -27,7 +35,8 @@ const nextConfig: NextConfig = {
               "img-src 'self' data:",
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self' data:",
-              "script-src 'self' 'unsafe-inline'",
+              // 'unsafe-eval' للتطوير فقط (HMR/Hot Reload) — لا يُطبَّق في الإنتاج.
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
               "connect-src 'self'",
               "object-src 'none'",
               "manifest-src 'self'",

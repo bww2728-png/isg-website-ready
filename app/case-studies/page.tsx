@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ButtonLink, Chip, Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { images } from "@/lib/media";
 import { caseStudies, caseStudyAxes, confidentialityRule, ctas, services } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -30,6 +32,9 @@ export default function CaseStudiesPage() {
           <span className="eyebrow">الأعمال</span>
           <h1>كيف نعمل — كما نراه على الأرض</h1>
           <p className="lead">{confidentialityRule}</p>
+          <div className="mt-8" style={{ maxWidth: "720px" }}>
+            <Media image={images.control} ratio="3/2" sizes="(max-width: 768px) 100vw, 720px" rounded />
+          </div>
         </div>
       </div>
 
@@ -66,6 +71,17 @@ export default function CaseStudiesPage() {
                 eyebrow={`${cs.sector} — ${cs.profile}`}
                 title={cs.headline}
               />
+            </Reveal>
+            <Reveal>
+              <div style={{ maxWidth: "760px", marginBottom: "1.5rem" }}>
+                <Media
+                  image={images[cs.image]}
+                  ratio="3/2"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  scrim
+                  rounded
+                />
+              </div>
             </Reveal>
             <div className="grid-4">
               <Reveal delay={0}>
@@ -107,7 +123,7 @@ export default function CaseStudiesPage() {
                 {service ? (
                   <>
                     {" — الخدمة المرتبطة: "}
-                    <Link href={`/services/${service.slug}`} style={{ color: "var(--gold, #c9a961)", fontWeight: 600 }}>
+                    <Link href={`/services/${service.slug}`} style={{ color: "var(--gold-text)", fontWeight: 600 }}>
                       {service.title}
                     </Link>
                   </>
