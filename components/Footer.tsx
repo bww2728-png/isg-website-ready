@@ -35,12 +35,13 @@ export function Footer() {
           <div>
             <h3>تواصل</h3>
             <span className="h-rule" />
+            {/* بلا aria-label: النص الظاهر "LinkedIn — ISG Advisory" يوصف الوجهة،
+                والاسم المتاح يشتق من المحتوى فيطابقه حرفياً (WCAG 2.5.3). */}
             <a
               className="contact-link flex gap-sm"
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn — ISG Advisory (يفتح في نافذة جديدة)"
               style={{ margin: 0 }}
             >
               <Icon name="trend" size={17} />
@@ -55,12 +56,13 @@ export function Footer() {
               <Icon name="mail" size={17} />
               <span>{site.contactEmail}</span>
             </a>
+            {/* بلا aria-label: الاسم المتاح يشتق من النص الظاهر "واتساب — رقم مباشر"
+                بدل الاسم القديم الذي ذكر "ISG Advisory" ولم يحتوِ النص الظاهر (WCAG 2.5.3). */}
             <a
               className="contact-link flex gap-sm"
               href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="واتساب — ISG Advisory (يفتح في نافذة جديدة)"
               style={{ margin: 0 }}
             >
               <Icon name="whatsapp" size={17} />

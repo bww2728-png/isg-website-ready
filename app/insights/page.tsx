@@ -3,13 +3,18 @@ import Link from "next/link";
 import { ButtonLink, Chip, Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
 import { ctas, insightsPlan, insightsArticles } from "@/lib/content";
+import { images, articleCovers, articleCoverFallback } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "الرؤى والمحتوى",
   description: "كل قطعة محتوى تشرح فكرة واحدة، تقدم دليلاً أو مثالاً، وتنتهي بخطوة عملية.",
   alternates: { canonical: "/insights" },
 };
+
+/** أغلفة المقالات تأتي من خريطة مركزية في lib/media، والبديل صورة التدريب. */
+const coverFor = (slug: string) => images[articleCovers[slug] ?? articleCoverFallback];
 
 const insightsDescription = "كل قطعة محتوى تشرح فكرة واحدة، تقدم دليلاً أو مثالاً، وتنتهي بخطوة عملية.";
 
@@ -49,15 +54,19 @@ export default function InsightsPage() {
               <Reveal key={article.slug} delay={(index % 3) * 80}>
                 <Link href={`/insights/${article.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="card accent-top">
-                    <div className="flex" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}>
-                      <span className="card-icon">
-                        <Icon name="document" size={22} />
-                      </span>
+                    <Media
+                      image={coverFor(article.slug)}
+                      ratio="16/9"
+                      sizes="(max-width: 860px) 100vw, 33vw"
+                      className="media-frame--hover"
+                      rounded
+                    />
+                    <div className="mt-4">
                       <Chip gold>{article.readingTime}</Chip>
                     </div>
                     <h3 style={{ fontSize: "1.1rem" }}>{article.title}</h3>
                     <p className="mt-2" style={{ marginBottom: 0 }}>{article.excerpt}</p>
-                    <p className="note mt-2" style={{ marginBottom: 0, color: "var(--gold, #c9a961)", fontWeight: 600 }}>
+                    <p className="note mt-2" style={{ marginBottom: 0, color: "var(--gold-text)", fontWeight: 600 }}>
                       اقرأ المقال
                     </p>
                   </div>
@@ -71,7 +80,7 @@ export default function InsightsPage() {
       <Section muted={insightsArticles.length > 0}>
         <SectionHeading
           eyebrow="خطة الانطلاق"
-          title="12 قطعة تبني الثقة تدريجياً دون تكرار"
+          title={`${insightsPlan.length} قطعة تبني الثقة تدريجياً دون تكرار`}
           description="خطة المحتوى لأول 30 يوماً وفق أربعة محاور أسبوعية."
         />
         <p className="note">المقالات تُنشر تدريجياً؛ يُحدَّث هذا الفهرس مع كل نشر.</p>
@@ -98,8 +107,9 @@ export default function InsightsPage() {
                       {published ? (
                         <Link
                           href={`/insights/${published.slug}`}
+                          aria-label={`اقرأ المقال: ${published.title}`}
                           className="note mt-2"
-                          style={{ display: "inline-block", color: "var(--gold, #c9a961)", fontWeight: 600, textDecoration: "none", marginBottom: 0 }}
+                          style={{ display: "inline-block", color: "var(--gold-text)", fontWeight: 600, textDecoration: "none", marginBottom: 0 }}
                         >
                           اقرأ المقال
                         </Link>

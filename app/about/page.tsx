@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
-import { Section, SectionHeading, ButtonLink } from "@/components/ui";
+import { Chip, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
-import { site, pillars, journey, team, values } from "@/lib/content";
+import { Media } from "@/components/Media";
+import { images, teamPhotos } from "@/lib/media";
+import {
+  journey,
+  pillars,
+  presence,
+  professionalLimits,
+  site,
+  standards,
+  team,
+  teamScale,
+  values,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "عن ISG",
@@ -24,11 +36,85 @@ export default function AboutPage() {
 
       <Section>
         <SectionHeading eyebrow="الرسالة" title="شريك تنفيذي، لا مزود خدمات" />
-        <p className="lead">{site.descriptor}</p>
-        <Reveal>
-          <div className="quote">{site.impression}</div>
-        </Reveal>
-        <p className="note mt-6">{site.tone}</p>
+        <div className="grid-2" style={{ alignItems: "center", gap: "2rem" }}>
+          <Reveal>
+            <Media
+              image={images.about}
+              ratio="3/2"
+              sizes="(max-width: 900px) 100vw, 570px"
+              scrim
+              rounded
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <div>
+              <p className="lead">{site.descriptor}</p>
+              <div className="quote mt-6">{site.impression}</div>
+              <p className="note mt-4">{site.tone}</p>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section muted>
+        <SectionHeading
+          eyebrow="الحضور"
+          title="مقر وفرع ومشاريع قائمة"
+          description="العمل يجري من ثلاث نقاط، ولكل نقطة دور محدد في التغطية."
+        />
+        <div className="grid-2" style={{ alignItems: "center", gap: "2rem" }}>
+          <Reveal>
+            <Media
+              image={images.regional}
+              ratio="3/2"
+              sizes="(max-width: 900px) 100vw, 570px"
+              scrim
+              rounded
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <dl style={{ display: "grid", gap: "0.25rem", margin: 0 }}>
+              {presence.map((item) => (
+                <div
+                  key={item.city}
+                  style={{ padding: "0.85rem 0", borderTop: "1px solid var(--line)" }}
+                >
+                  <dt style={{ fontWeight: 700, color: "var(--navy-800)" }}>{item.city}</dt>
+                  <dd style={{ margin: "0.2rem 0 0", color: "var(--muted)" }}>{item.role}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading
+          eyebrow="القيادة"
+          title="من يقود العمل"
+          description="الأدوار موزعة بين التشخيص المالي، وتشغيل المشاريع، وتطوير الأعمال."
+        />
+        <div className="grid-3">
+          {team.map((member, index) => (
+            <Reveal key={member.name} delay={index * 80}>
+              <div className="card" style={{ padding: 0 }}>
+                <Media
+                  image={teamPhotos[member.photo]}
+                  ratio="4/5"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 373px"
+                />
+                <div style={{ padding: "1.2rem 1.3rem 1.4rem" }}>
+                  <h3 style={{ marginTop: 0 }}>{member.name}</h3>
+                  <span className="mini-label">{member.role}</span>
+                  <p className="note mt-2" style={{ marginBottom: 0 }}>
+                    {member.city} · {member.experience} خبرة
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="note mt-8">{teamScale}</p>
       </Section>
 
       <Section muted id="methodology" className="anchor">
@@ -51,7 +137,8 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </div>
-        <h3 className="mt-8">من التشخيص إلى الصفقة، بمنهج واحد لا ينقطع.</h3>
+        {/* h2 لدعم تسلسل العناوين؛ الحجم يطابق h3 السابق (1.17em) فلا يتغير الشكل. */}
+        <h2 className="mt-8" style={{ fontSize: "1.17em" }}>من التشخيص إلى الصفقة، بمنهج واحد لا ينقطع.</h2>
         <div className="timeline">
           {journey.map((step, index) => (
             <Reveal key={step.title} delay={index * 70}>
@@ -66,27 +153,6 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="الفريق" title="فريق المشروع" />
-        <div className="grid-4">
-          {team.map((member, index) => (
-            <Reveal key={member.name} delay={index * 80}>
-              <div className="card">
-                <span className="card-icon">
-                  <Icon name="user" size={22} />
-                </span>
-                <h3>{member.name}</h3>
-                <p>{member.role}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <p className="note mt-8">
-          الفرق المعتمد لمشروع ISG: مينا صموئيل (الرئيس التنفيذي)، أحمد أشرف (رئيس القطاع المالي)،
-          أيمن صموئيل (مدير المشروع)، أحمد سعد (مستشار إدارة المشاريع).
-        </p>
-      </Section>
-
-      <Section muted>
         <SectionHeading eyebrow="القيم" title="قيم تستمدها من طريقة عملنا" />
         <div className="grid-3">
           {values.map((value, index) => (
@@ -97,6 +163,44 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </Section>
+
+      <Section muted>
+        <SectionHeading
+          eyebrow="المعايير والحدود"
+          title="أطر مرجعية معلنة، وحدود مهنية واضحة"
+        />
+        <div className="grid-2" style={{ alignItems: "start", gap: "1.5rem" }}>
+          <Reveal>
+            <div className="card">
+              <span className="mini-label">أطر العمل</span>
+              <h3>ما تُبنى عليه دورات العمل</h3>
+              <div className="flex wrap gap-sm mt-2">
+                {standards.map((standard) => (
+                  <Chip key={standard} gold>
+                    {standard}
+                  </Chip>
+                ))}
+              </div>
+              <p className="mt-4" style={{ marginBottom: 0 }}>
+                تُبنى الدورات على هذه الأطر: ISO 9001 للجودة، COSO 2013 للرقابة والمخاطر،
+                وIFRS للتقارير المالية.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="card">
+              <span className="mini-label">الحدود المهنية</span>
+              <h3>ما لا نقدّمه</h3>
+              <p>{professionalLimits}</p>
+              <div className="mt-4">
+                <ButtonLink href="/investment-disclaimer" variant="outline" icon="arrow-left">
+                  إخلاء المسؤولية الاستثماري
+                </ButtonLink>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </Section>
 

@@ -8,8 +8,7 @@ import {
   pillars,
   journey,
   audiences,
-  industries,
-  industryDescriptions,
+  sectors,
   confidentialityRule,
   caseStudies,
   insightsArticles,
@@ -72,7 +71,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
     strong: ["خدماتكم", "ماذا تقدمون", "الخدمات", "تقدمون", "تخدمون", "خدماتكم؟"],
     weak: ["خدمه", "خدمات", "عروضكم", "اعمالكم"],
     paragraphs: [
-      "نقدم أربع خدمات مترابطة تغطي رحلة الشركة كاملة:",
+      "نقدم ست خدمات مترابطة تغطي رحلة الشركة كاملة — أربع خدمات استشارية وتأهيلية، ووحدتا الرقابة الداخلية والمراجعة الداخلية:",
       ...services.map((s) => `${s.number} — ${s.title}: ${s.promise}`),
     ],
     links: [{ label: "كل الخدمات", href: "/services" }],
@@ -189,7 +188,8 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["اتصال", "تواصل", "بريد", "هاتف", "مواعيد"],
     paragraphs: [
       `البريد الإلكتروني: ${site.contactEmail}`,
-      `واتساب: wa.me/${site.whatsappNumber}`,
+      `الكويت: ${site.phones[0].value} · السعودية: ${site.phones[1].value}`,
+      `واتساب (قناة إضافية): wa.me/${site.whatsappNumber}`,
       `ويمكنك إرسال طلبك مباشرة من هنا: سجّل اسمك وبريدك ومرحلة شركتك عبر الشات، أو من صفحة التواصل في الموقع.`,
     ],
     links: [{ label: "صفحة التواصل", href: "/contact" }],
@@ -217,8 +217,8 @@ export const knowledgeBase: KnowledgeEntry[] = [
     strong: ["قطاعات", "قطاع", "مجالات", "صناعات", "تخدمون من"],
     weak: ["صحه", "تجزئه", "اغذيه", "تقنيه", "تصنيع", "عائليه", "مستشفيات", "مطاعم"],
     paragraphs: [
-      "نعمل في ستة قطاعات محددة — لا كل القطاعات:",
-      ...industries.map((name, i) => `${name}: ${industryDescriptions[i]}`),
+      "نعمل في ثلاثة عشر قطاعاً عملنا فيها، بتدخل يُصمّم حسب الأولوية لا حسب القطاع:",
+      ...sectors.map((s) => `${s.name}: ${s.note}`),
     ],
     links: [{ label: "صفحة القطاعات", href: "/industries" }],
     chips: [{ label: "ما خدماتكم؟", message: "ما هي خدماتكم؟" }],
@@ -313,5 +313,5 @@ export const mainChips: ChatChip[] = [
 /** رد الأمان عند السقوط خارج النطاق. */
 export const fallbackParagraphs = [
   "هذا السؤال خارج ما يمكنني الإجابة عنه بدقة من محتوى الموقع — ولن أخمّن إجابة.",
-  "استطيع مساعدتك في: الخدمات الأربع، القطاعات، التكلفة وطريقة التسعير، أداة التقييم الذاتي، دراسات الحالة، المقالات، الفريق، السرية والخصوصية، أو تسجيل بياناتك للتواصل.",
+  "استطيع مساعدتك في: الخدمات الست، القطاعات، التكلفة وطريقة التسعير، أداة التقييم الذاتي، دراسات الحالة، المقالات، الفريق، السرية والخصوصية، أو تسجيل بياناتك للتواصل.",
 ];

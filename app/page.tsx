@@ -1,26 +1,53 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   site,
   supportElements,
-  industries,
   confidentialityRule,
   caseStudyAxes,
   pillars,
   audiences,
   services,
+  sectors,
   journey,
   statements,
   deliverables,
   values,
   ctas,
+  proofStats,
+  presence,
+  standards,
+  professionalLimits,
+  team,
+  teamScale,
 } from "@/lib/content";
+import { images, teamPhotos } from "@/lib/media";
 import { Section, SectionHeading, ButtonLink, Chip } from "@/components/ui";
+import { Media, StatBand } from "@/components/Media";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 
 const pillarIcons = ["target", "gear", "layers", "trend"] as const;
 const audienceIcons = ["user", "trend", "shield", "handshake"] as const;
+
+const sectorGrid = {
+  display: "grid",
+  gap: "1.25rem",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+} as const;
+
+const serviceGrid = {
+  display: "grid",
+  gap: "1.25rem",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+} as const;
+
+const teamGrid = {
+  display: "grid",
+  gap: "1.25rem",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+} as const;
 
 export const metadata: Metadata = {
   title: "استشارات مالية وتجارية — تشخيص، تحسين ربحية، جاهزية استثمارية",
@@ -37,8 +64,27 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* 1 — الوعد */}
+      {/* 1 — الوعد: صورة خلفية كاملة العرض مع تعتيم يضمن تباين النص */}
       <section className="hero" id="top">
+        <div style={{ position: "absolute", inset: 0, zIndex: -1, background: "var(--navy-950, #050f18)" }}>
+          <Image
+            src={images.hero.path}
+            alt={images.hero.alt}
+            fill
+            priority
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(180deg, rgba(5, 16, 28, 0.86) 0%, rgba(5, 16, 28, 0.9) 45%, rgba(5, 16, 28, 0.95) 100%)",
+            }}
+          />
+        </div>
         <span className="hero-ring" aria-hidden="true" />
         <div className="container">
           <div className="hero-grid">
@@ -65,10 +111,20 @@ export default function Home() {
             </Reveal>
             <Reveal delay={180}>
               <aside className="hero-card">
-                <h3>
+                {/* h2 لتسلسل عناوين صحيح (لا قفز h1→h3)؛ الأنماط المضمّنة تعوّض قواعد .hero-card h3 فلا يتغير الشكل البصري. */}
+                <h2
+                  style={{
+                    color: "#fff",
+                    fontSize: "1.17em",
+                    marginBottom: "1.1rem",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                  }}
+                >
                   <Icon name="compass" size={20} />
                   من التشخيص إلى التنفيذ
-                </h3>
+                </h2>
                 <ul className="hero-card-list">
                   {supportElements.map((item) => (
                     <li key={item}>
@@ -80,46 +136,114 @@ export default function Home() {
               </aside>
             </Reveal>
           </div>
-
-          <Reveal delay={240}>
-            <div className="stat-strip">
-              <div className="stat">
-                <strong>04</strong>
-                <span>وحدات خدمية واضحة، كلٌّ يبيع نتيجة مختلفة</span>
-              </div>
-              <div className="stat">
-                <strong>06</strong>
-                <span>قطاعات متخصصة نخدمها بعمق — لا كل القطاعات</span>
-              </div>
-              <div className="stat">
-                <strong>01</strong>
-                <span>منهج واحد لا ينقطع من التشخيص إلى الصفقة</span>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* 2 — شريط الثقة: القطاعات */}
-      <Section>
+      {/* 2 — الأرقام والحضور: شريط الإحصاءات يتداخل مع أسفل الهيرو */}
+      <section style={{ padding: "0 0 clamp(3rem, 6vw, 5rem)" }}>
+        <div className="container">
+          <div style={{ position: "relative", zIndex: 2, marginTop: "calc(-1 * clamp(2rem, 4vw, 3.5rem))" }}>
+            <StatBand items={proofStats} />
+          </div>
+          <div className="grid-3" style={{ marginTop: "1.25rem" }}>
+            {presence.map((item, index) => (
+              <Reveal key={item.city} delay={index * 80}>
+                <div className="card accent-top" style={{ padding: "1.1rem 1.3rem", height: "100%" }}>
+                  <span className="mini-label">الحضور</span>
+                  <h3 style={{ fontSize: "1.05rem", margin: "0 0 0.3rem" }}>{item.city}</h3>
+                  <p style={{ fontSize: "0.9rem" }}>{item.role}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3 — القطاعات: شبكة من بيانات sectors فقط */}
+      <Section id="sectors">
         <SectionHeading
           eyebrow="التخصص"
-          title="قطاعات نخدمها بعمق — لا كل القطاعات"
-          description="نركز في ستة قطاعات محددة لنصل فيها إلى عمق حقيقي في التشخيص والحل."
+          title={`${sectors.length} قطاعاً نعمل فيها بعمق — لا كل القطاعات`}
+          description="لكل قطاع مؤشراته وهوامشه ودورة تحقّقه من النقد؛ نبدأ من هذه التفاصيل لا من قائمة عامة."
         />
-        <Reveal>
-          <div className="flex wrap gap-sm">
-            {industries.map((industry) => (
-              <Chip key={industry} gold>
-                {industry}
-              </Chip>
-            ))}
+        <div style={sectorGrid}>
+          {sectors.map((sector, index) => (
+            <Reveal key={sector.name} delay={(index % 3) * 70}>
+              <article
+                className="card"
+                style={{ padding: 0, height: "100%", display: "flex", flexDirection: "column" }}
+              >
+                <Media
+                  image={images[sector.image]}
+                  ratio="3/2"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 373px"
+                  className="media-frame--hover"
+                />
+                <div style={{ padding: "1.05rem 1.2rem 1.25rem" }}>
+                  <h3 style={{ fontSize: "1.05rem", margin: "0 0 0.4rem" }}>{sector.name}</h3>
+                  <p style={{ fontSize: "0.85rem" }}>{sector.note}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={120}>
+          <div className="actions" style={{ marginTop: "2rem" }}>
+            <ButtonLink href="/industries" variant="outline" icon="arrow-left">
+              استعرض القطاعات
+            </ButtonLink>
           </div>
         </Reveal>
       </Section>
 
-      {/* 3 — المنهج: أربع ركائز */}
-      <Section id="approach" muted>
+      {/* 4 — الخدمات: صورة + رقم + وعد لكل وحدة خدمية */}
+      <Section id="services" muted>
+        <SectionHeading
+          eyebrow="الخدمات"
+          title={`${services.length} وحدات خدمية واضحة، وكل وحدة تبيع نتيجة مختلفة`}
+          description="لا نبيع قائمة خدمات تقليدية. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار."
+        />
+        <div style={serviceGrid}>
+          {services.map((service, index) => (
+            <Reveal key={service.slug} delay={(index % 3) * 80}>
+              <Link
+                href={`/services/${service.slug}`}
+                className="card accent-top"
+                style={{ padding: 0, height: "100%", display: "flex", flexDirection: "column" }}
+              >
+                <Media
+                  image={images[service.image]}
+                  ratio="3/2"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 373px"
+                  className="media-frame--hover"
+                />
+                <div
+                  style={{
+                    padding: "1.25rem 1.3rem 1.4rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    flex: 1,
+                  }}
+                >
+                  <span className="number">{service.number}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.promise}</p>
+                  <span
+                    className="flex gap-sm text-gold mt-4"
+                    style={{ fontWeight: 600, fontSize: "0.92rem", alignItems: "center" }}
+                  >
+                    استكشف الوحدة
+                    <Icon name="arrow-left" size={17} className="ico-arrow" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* 5 — المنهج: أربع ركائز + الأطر المرجعية وحدود النطاق */}
+      <Section id="approach">
         <SectionHeading
           eyebrow="المنهج"
           title="أربع ركائز، من التشخيص إلى الاستثمار"
@@ -139,9 +263,53 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={120}>
+          <div className="flex wrap gap-sm" style={{ alignItems: "center", marginTop: "2.25rem" }}>
+            <span className="mini-label" style={{ margin: 0, marginInlineEnd: "0.35rem" }}>
+              أطر مرجعية
+            </span>
+            {standards.map((standard) => (
+              <Chip key={standard} gold>
+                {standard}
+              </Chip>
+            ))}
+          </div>
+          <p className="note" style={{ marginTop: "0.9rem", maxWidth: "820px" }}>
+            {professionalLimits}
+          </p>
+        </Reveal>
       </Section>
 
-      {/* 4 — من نخدم؟ */}
+      {/* 6 — الرحلة: صورة واحدة تشرح سياق القرار ثم ست مراحل */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="الرحلة"
+          title="من التشخيص إلى الصفقة، بمنهج واحد لا ينقطع"
+          description="التدريب ليس نشاطاً جانبياً، والملف الاستثماري ليس نقطة البداية؛ كلاهما يأتي بعد بناء أساس الشركة."
+        />
+        <Reveal>
+          <Media
+            image={images.about}
+            ratio="16/9"
+            sizes="(max-width: 900px) 100vw, 1160px"
+            rounded
+            className="mb-6"
+          />
+        </Reveal>
+        <div className="timeline">
+          {journey.map((stage, index) => (
+            <Reveal key={stage.title} delay={index * 70}>
+              <div className="card accent-top" style={{ height: "100%" }}>
+                <span className="step-index">0{index + 1}</span>
+                <h3>{stage.title}</h3>
+                <p>{stage.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* 7 — من نخدم؟ */}
       <Section>
         <SectionHeading
           eyebrow="الجمهور"
@@ -166,51 +334,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 5 — الخدمات */}
-      <Section muted>
-        <SectionHeading
-          eyebrow="الخدمات"
-          title="أربع وحدات واضحة، وكل وحدة تبيع نتيجة مختلفة"
-          description="لا نبيع قائمة خدمات تقليدية. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار."
-        />
-        <div className="grid-2">
-          {services.map((service, index) => (
-            <Reveal key={service.slug} delay={index * 80}>
-              <Link href={`/services/${service.slug}`} className="card accent-top">
-                <span className="number">{service.number}</span>
-                <h3>{service.title}</h3>
-                <p>{service.promise}</p>
-                <p className="flex gap-sm text-gold mt-4" style={{ fontWeight: 600, fontSize: ".92rem" }}>
-                  استكشف الوحدة
-                  <Icon name="arrow-left" size={17} className="ico-arrow" />
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* 6 — الرحلة */}
-      <Section>
-        <SectionHeading
-          eyebrow="الرحلة"
-          title="من التشخيص إلى الصفقة، بمنهج واحد لا ينقطع"
-          description="التدريب ليس نشاطاً جانبياً، والملف الاستثماري ليس نقطة البداية؛ كلاهما يأتي بعد بناء أساس الشركة."
-        />
-        <div className="timeline">
-          {journey.map((stage, index) => (
-            <Reveal key={stage.title} delay={index * 70}>
-              <div className="card accent-top">
-                <span className="step-index">0{index + 1}</span>
-                <h3>{stage.title}</h3>
-                <p>{stage.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* 7 — لغة تنفيذية تعكس الثقة */}
+      {/* 8 — النبرة والقيمة */}
       <Section muted>
         <SectionHeading eyebrow="النبرة" title="لغة تنفيذية تعكس الثقة، لا الاستعراض" />
         <div className="grid-4">
@@ -226,29 +350,27 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-      </Section>
-
-      {/* 8 — ما يتغير */}
-      <Section>
-        <SectionHeading
-          eyebrow="القيمة"
-          title="لا تكتفي تقاريرنا بوصف ما حدث؛ بل توضح القرار المطلوب بعده"
-        />
-        <div className="grid-3">
-          {deliverables.map((item, index) => (
-            <Reveal key={item.title} delay={index * 90}>
-              <div className="card accent-top">
-                <span className="number">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div style={{ marginTop: "clamp(2.5rem, 5vw, 4rem)" }}>
+          <SectionHeading
+            eyebrow="القيمة"
+            title="لا تكتفي تقاريرنا بوصف ما حدث؛ بل توضح القرار المطلوب بعده"
+          />
+          <div className="grid-3">
+            {deliverables.map((item, index) => (
+              <Reveal key={item.title} delay={index * 90}>
+                <div className="card accent-top">
+                  <span className="number">0{index + 1}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 
       {/* 9 — الثقة والسرية */}
-      <Section muted>
+      <Section>
         <SectionHeading
           eyebrow="لماذا تثق بنا"
           title="الثقة والسرية جزء من المنتج"
@@ -271,10 +393,129 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* 10 — الدعوة النهائية */}
+      {/* 10 — الحضور الإقليمي: صورة بعرض كامل ونص فوقها */}
+      <section
+        id="presence"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          isolation: "isolate",
+          color: "#fff",
+          padding: "clamp(4.5rem, 9vw, 7rem) 0",
+        }}
+      >
+        <div style={{ position: "absolute", inset: 0, zIndex: -1 }}>
+          <Image
+            src={images.regional.path}
+            alt={images.regional.alt}
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(260deg, rgba(5, 16, 28, 0.95) 0%, rgba(5, 16, 28, 0.88) 55%, rgba(5, 16, 28, 0.74) 100%)",
+            }}
+          />
+        </div>
+        <div className="container">
+          <div className="grid-2" style={{ alignItems: "center" }}>
+            <div>
+              <span className="eyebrow">الحضور الإقليمي</span>
+              <h2 style={{ color: "#fff", fontSize: "var(--fs-display)", margin: "1rem 0" }}>
+                المنهج ذاته في كل موقع
+              </h2>
+              <p className="lead" style={{ color: "#d6e0ea" }}>
+                تبدأ المهمة من المقر وتنتهي عند فريق يعمل داخل الشركة؛ الخطة والمتابعة تجريان بالطريقة
+                نفسها في كل موقع.
+              </p>
+            </div>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.85rem" }}>
+              {presence.map((item) => (
+                <li
+                  key={item.city}
+                  style={{
+                    padding: "1rem 1.2rem",
+                    border: "1px solid rgba(255, 255, 255, 0.18)",
+                    borderRadius: "var(--radius, 18px)",
+                    background: "rgba(6, 20, 34, 0.55)",
+                  }}
+                >
+                  <strong style={{ display: "block", color: "var(--gold-soft)", marginBottom: "0.25rem" }}>
+                    {item.city}
+                  </strong>
+                  <span style={{ color: "#d6e0ea", fontSize: "0.9rem" }}>{item.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 11 — الفريق: ثلاثة قيادات + سطر حجم الفريق */}
+      <Section id="team" muted>
+        <SectionHeading eyebrow="الفريق" title="من يقود المهمة" description={teamScale} />
+        <div style={teamGrid}>
+          {team.map((member, index) => (
+            <Reveal key={member.name} delay={index * 90}>
+              <article
+                className="card"
+                style={{ padding: 0, height: "100%", display: "flex", flexDirection: "column" }}
+              >
+                <Media
+                  image={teamPhotos[member.photo]}
+                  ratio="4/5"
+                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px"
+                />
+                <div style={{ padding: "1.15rem 1.3rem 1.35rem" }}>
+                  <h3>{member.name}</h3>
+                  <span className="mini-label">{member.role}</span>
+                  <p style={{ fontSize: "0.85rem", marginBottom: "0.6rem" }}>
+                    {member.city} · {member.experience}
+                  </p>
+                  <p className="note" style={{ marginBottom: 0 }}>
+                    {member.focus.join(" · ")}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={120}>
+          <div className="actions" style={{ marginTop: "2rem" }}>
+            <ButtonLink href="/about" variant="outline" icon="arrow-left">
+              تعرّف على ISG
+            </ButtonLink>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* 12 — الدعوة النهائية: خلفية قاعة الاجتماعات مع تعتيم */}
       <Section>
         <Reveal>
-          <div className="cta">
+          <div className="cta" style={{ isolation: "isolate" }}>
+            <div style={{ position: "absolute", inset: 0, zIndex: -1 }}>
+              <Image
+                src={images.boardroom.path}
+                alt={images.boardroom.alt}
+                fill
+                sizes="(max-width: 1200px) 100vw, 1160px"
+                style={{ objectFit: "cover" }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background:
+                    "linear-gradient(240deg, rgba(5, 16, 28, 0.94) 0%, rgba(5, 16, 28, 0.86) 55%, rgba(5, 16, 28, 0.7) 100%)",
+                }}
+              />
+            </div>
             <div>
               <h2>{ctas.evaluate}</h2>
               <p>ابدأ بحوار أول يتحول إلى نقطة بداية عملية: قرار أو أولوية أو مسار جاهزية واضح.</p>

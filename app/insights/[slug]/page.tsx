@@ -4,10 +4,15 @@ import Link from "next/link";
 import { ButtonLink, Chip, Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { baseUrl } from "@/lib/seo";
 import { ctas, insightsArticles } from "@/lib/content";
+import { images, articleCovers, articleCoverFallback } from "@/lib/media";
+
+/** أغلفة المقالات تأتي من خريطة مركزية في lib/media، والبديل صورة التدريب. */
+const coverFor = (slug: string) => images[articleCovers[slug] ?? articleCoverFallback];
 
 export function generateStaticParams() {
   return insightsArticles.map((a) => ({ slug: a.slug }));
@@ -73,6 +78,14 @@ export default async function ArticlePage({
       </div>
 
       <Section>
+        <div style={{ maxWidth: "46rem", marginBottom: "2.5rem" }}>
+          <Media
+            image={coverFor(article.slug)}
+            ratio="16/9"
+            sizes="(max-width: 768px) 100vw, 736px"
+            rounded
+          />
+        </div>
         <article style={{ maxWidth: "46rem" }}>
           {article.sections.map((section, index) => (
             <Reveal key={section.heading} delay={Math.min(index * 50, 150)}>

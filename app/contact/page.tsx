@@ -3,13 +3,18 @@ import ContactForm from "@/components/ContactForm";
 import { Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
 import { site } from "@/lib/content";
+import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "تواصل معنا",
   description:
     "اطلب اجتماعاً استشارياً أو جلسة تشخيصية — شاركنا مرحلة شركتك وسيتحول الحوار الأول إلى نقطة بداية عملية.",
 };
+
+/** رابط اتصال من الأرقام المعتمدة في site.phones — بلا كتابة أرقام يدوياً. */
+const telHref = (value: string) => `tel:${value.replace(/[^\d+]/g, "")}`;
 
 const pathways = [
   {
@@ -33,6 +38,17 @@ const pathways = [
 export default function ContactPage() {
   return (
     <>
+      {/* شريط الصورة العلوي — بلا priority: صفحة التواصل لا تعتمد على صورة LCP. */}
+      <div
+        className="container"
+        style={{
+          paddingTop: "clamp(1.25rem, 3vw, 2rem)",
+          marginBottom: "clamp(1.25rem, 3vw, 2rem)",
+        }}
+      >
+        <Media image={images.contact} ratio="16/9" sizes="(max-width: 1200px) 100vw, 1160px" />
+      </div>
+
       <div className="page-hero">
         <div className="container">
           <span className="eyebrow">تواصل</span>
@@ -71,37 +87,36 @@ export default function ContactPage() {
 
       <Section muted>
         <SectionHeading eyebrow="بيانات التواصل" title="تواصل مباشر" />
-        <div className="grid-4">
-          <a
-            className="contact-card-link"
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn — ISG Advisory (يفتح في نافذة جديدة)"
-          >
-            <span className="card-icon">
-              <Icon name="trend" size={22} />
-            </span>
-            <h3>LinkedIn</h3>
-            <p>ISG Advisory</p>
-          </a>
-          <a
-            className="contact-card-link"
-            href={`mailto:${site.contactEmail}`}
-            aria-label={`راسلنا عبر البريد ${site.contactEmail}`}
-          >
+        <div className="grid-3">
+          {/* بلا aria-label: النص الظاهر داخل البطاقة يشتق الاسم المتاح = "البريد الإلكتروني <email>"
+              فيطابق النص الظاهر حرفياً (WCAG 2.5.3). */}
+          <a className="contact-card-link" href={`mailto:${site.contactEmail}`}>
             <span className="card-icon">
               <Icon name="mail" size={22} />
             </span>
             <h3>البريد الإلكتروني</h3>
-            <p>{site.contactEmail}</p>
+            <p dir="ltr">{site.contactEmail}</p>
           </a>
+          {/* بطاقات الهاتف: بلا aria-label — الاسم المتاح يشتق من "هاتف <البلد>" + الرقم الظاهرين. */}
+          {site.phones.map((phone) => (
+            <a
+              key={phone.country}
+              className="contact-card-link"
+              href={telHref(phone.value)}
+            >
+              <span className="card-icon">
+                <Icon name="phone" size={22} />
+              </span>
+              <h3>هاتف {phone.country}</h3>
+              <p dir="ltr">{phone.value}</p>
+            </a>
+          ))}
+          {/* واتساب: بلا aria-label — الاسم المتاح = "واتساب تواصل عبر واتساب" وهو نفس النص الظاهر. */}
           <a
             className="contact-card-link"
             href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="واتساب — ISG Advisory (يفتح في نافذة جديدة)"
           >
             <span className="card-icon">
               <Icon name="whatsapp" size={22} />
@@ -109,18 +124,18 @@ export default function ContactPage() {
             <h3>واتساب</h3>
             <p>تواصل عبر واتساب</p>
           </a>
+          {/* LinkedIn: بلا aria-label — الاسم المتاح = "LinkedIn ISG Advisory" وهو نفس النص الظاهر. */}
           <a
             className="contact-card-link"
-            href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("مرحباً، هذا رقم ISG الرئيسي للتواصل المباشر.")}`}
+            href={site.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="رقم التواصل المباشر عبر واتساب (يفتح في نافذة جديدة)"
           >
             <span className="card-icon">
-              <Icon name="phone" size={22} />
+              <Icon name="trend" size={22} />
             </span>
-            <h3>رقم التواصل المباشر</h3>
-            <p dir="ltr">+966&nbsp;50&nbsp;281&nbsp;7792</p>
+            <h3>LinkedIn</h3>
+            <p>ISG Advisory</p>
           </a>
         </div>
         <p className="note mt-8">

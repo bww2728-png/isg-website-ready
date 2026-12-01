@@ -48,6 +48,16 @@
   --danger: #b3261e;
   --danger-bg: #fdeeee;
 
+  /* Assistant tokens — كانت غير معرّفة فتسقط قيم احتياطية ثابتة لا تتكيف مع السمة */
+  --background: var(--paper);
+  --text: var(--ink);
+  --gold-text: var(--gold-700); /* ذهبي مقروء للنص: 4.87:1 على الأبيض */
+
+  /* مؤشر التركيز (WCAG 1.4.11): كحلي داكن 15.5:1 على الأبيض
+     + هالة تبقيه مرئياً على الأسطح الكحلية الداكنة */
+  --focus-ring: var(--navy-800);
+  --focus-halo: rgba(255, 255, 255, 0.95);
+
   /* Typography */
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-latin: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -108,6 +118,19 @@
   --heading: #e8eef5;
   --navy-50: #22344b;
   --gold-50: #33291a;
+
+  /* Assistant tokens (تتبع --paper/--ink المعاد تعريفهما أعلاه) */
+  --background: var(--paper);
+  --text: var(--ink);
+  --gold-text: var(--gold-soft); /* 10.3:1 على --surface الداكنة */
+
+  /* أخطاء أفتح لتصل ≥4.5:1 على الخلفيات الداكنة (#ff9b93 = 8.2:1) */
+  --danger: #ff9b93;
+  --danger-bg: #3a1412;
+
+  /* مؤشر التركيز في الثيم الداكن: لون فاتح واضح (+هالة داكنة للأسطح الذهبية) */
+  --focus-ring: var(--gold-soft);
+  --focus-halo: rgba(6, 16, 25, 0.9);
 
   color-scheme: dark;
   background: var(--surface);
@@ -221,10 +244,16 @@ html:has(> body) { background: var(--surface); }
 .skip-link:focus { top: 1rem; }
 
 :focus-visible {
-  outline: 2px solid var(--gold-500);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+  /* هالة إضافية (لا تُرسم تحت حدود العنصر) تضمن رؤية المؤشر على الأسطح
+     الكحلية والذهبية التي لا يتباين معها لون الحد الواحد */
+  box-shadow: 0 0 0 6px var(--focus-halo);
   border-radius: 4px;
 }
+
+/* الثيم الداكن: مؤشر فاتح (10.3:1 على --surface) بدل الذهبي الباهت */
+[data-theme="dark"] :focus-visible { outline-color: var(--focus-ring); }
 
 /* ---------- Layout ---------- */
 .container { width: min(var(--container), calc(100% - 2.5rem)); margin-inline: auto; }
@@ -666,9 +695,11 @@ h2 + .section-heading p, .section-heading p.lead { color: var(--muted); }
   transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none;
-  border-color: var(--gold-500);
-  box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.18);
+  /* لا نُلغي المؤشر: حد واضح ≥3:1 في الثيمين (1.4.11) */
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 4px var(--focus-halo);
   background: #fffdf8;
 }
 .field textarea { min-height: 130px; resize: vertical; }
