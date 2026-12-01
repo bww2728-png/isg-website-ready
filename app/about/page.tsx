@@ -3,7 +3,7 @@ import { Chip, Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { images } from "@/lib/media";
+import { images, teamPhotos } from "@/lib/media";
 import {
   experienceCountries,
   journey,
@@ -140,7 +140,7 @@ export default function AboutPage() {
 
       <Section>
         <SectionHeading
-          eyebrow="القيادة"
+          eyebrow="القيادة وفريق العمل"
           title="من يقود العمل"
           description="الأدوار موزعة بين التشخيص المالي، وتشغيل المشاريع، وتطوير الأعمال."
         />
@@ -148,22 +148,31 @@ export default function AboutPage() {
           {team.map((member, index) => (
             <Reveal key={member.name} delay={index * 80}>
               <div className="card" style={{ padding: 0 }}>
-                <div
-                  aria-hidden="true"
-                  style={{
-                    aspectRatio: "4/5",
-                    display: "grid",
-                    placeItems: "center",
-                    background:
-                      "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
-                    color: "var(--gold-soft, #e8d9a8)",
-                    fontSize: "2rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  {member.initials}
-                </div>
+                {member.photo ? (
+                  <Media
+                    image={teamPhotos[member.photo]}
+                    ratio="4/5"
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    rounded
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      aspectRatio: "4/5",
+                      display: "grid",
+                      placeItems: "center",
+                      background:
+                        "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
+                      color: "var(--gold-soft, #e8d9a8)",
+                      fontSize: "2rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                    }}
+                  >
+                    {member.initials}
+                  </div>
+                )}
                 <div style={{ padding: "1.2rem 1.3rem 1.4rem" }}>
                   <h3 style={{ marginTop: 0 }}>{member.name}</h3>
                   <span className="mini-label">{member.role}</span>

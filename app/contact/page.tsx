@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { site, toWaNumber } from "@/lib/content";
+import { site } from "@/lib/content";
 import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
@@ -111,37 +111,8 @@ export default function ContactPage() {
               <p><span dir="ltr">{phone.value}</span></p>
             </a>
           ))}
-          {/* واتساب: بطاقة لكل رقم معتمد. بلا aria-label — الاسم المتاح يشتق من
-              "واتساب <البلد>" + الرقم الظاهر، فيطابق النص الظاهر (WCAG 2.5.3). */}
-          {site.whatsappNumbers.map((n) => (
-            <a
-              key={n.country}
-              className="contact-card-link"
-              href={`https://wa.me/${toWaNumber(n.value)}?text=${encodeURIComponent("مرحباً، أود الاستفسار عن خدمات ISG Advisory.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="card-icon">
-                <Icon name="whatsapp" size={22} />
-              </span>
-              <h3>واتساب {n.country}</h3>
-              <p><span dir="ltr">{n.value}</span></p>
-            </a>
-          ))}
-          {/* LinkedIn: بلا aria-label — الاسم المتاح = "LinkedIn ISG Advisory" وهو نفس النص الظاهر. */}
-          <a
-            className="contact-card-link"
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="card-icon">
-              <Icon name="trend" size={22} />
-            </span>
-            <h3>LinkedIn</h3>
-            <p>ISG Advisory</p>
-          </a>
         </div>
+        <p className="note mt-4">الأرقام أعلاه هي أرقام الاتصال الرسمية الواردة في ملف الشركة 2026، ولا يتوفر تأكيد رسمي على توفّر خدمة واتساب عليها.</p>
         <p className="note mt-8">
           تُعالج بياناتك بحد أدنى لغرض الرد على طلبك فقط، وفق سياسة الخصوصية.
         </p>

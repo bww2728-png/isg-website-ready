@@ -294,7 +294,7 @@ test("phones, whatsappNumbers and phoneNote carry the approved 2026 values verba
   assert.deepEqual(site.whatsappNumbers, approved);
   assert.equal(
     site.phoneNote,
-    "الكويت +965 9963 8393 · السعودية +966 55 843 4757 · واتساب متاح على الرقمين.",
+    "الكويت +965 9963 8393 · السعودية +966 55 843 4757.",
   );
 
   for (const phone of site.phones) {
@@ -331,20 +331,20 @@ test("toWaNumber leaves an already digits-only value unchanged", () => {
 
 // ---------- مدخل التواصل في قاعدة المعرفة ----------
 
-test("contact knowledge entry links both 2026 whatsapp numbers and never the legacy one", () => {
+test("contact knowledge entry carries the official email and phones and makes no whatsapp claim", () => {
   const contact = knowledgeBase.find((entry) => entry.id === "contact");
   assert.ok(contact, "expected a `contact` entry in the knowledge base");
 
   const text = contact.paragraphs.join(" ");
-  assert.ok(!LEGACY_NUMBER_PATTERN.test(text), "legacy number must not appear in the contact entry");
   assert.ok(text.includes(site.contactEmail), "contact entry must include the official email");
-
-  for (const number of site.whatsappNumbers) {
+  for (const number of site.phones) {
     assert.ok(
-      text.includes(`wa.me/${toWaNumber(number.value)}`),
-      `missing wa.me link for ${number.value} in the contact entry`,
+      text.includes(number.value),
+      `missing official phone ${number.value} in the contact entry`,
     );
   }
+  assert.ok(!text.includes("wa.me/"), "contact entry must make no whatsapp link claim");
+  assert.ok(!LEGACY_NUMBER_PATTERN.test(text), "legacy number must not appear in the contact entry");
 });
 
 // ---------- SEO: contactPoint ----------

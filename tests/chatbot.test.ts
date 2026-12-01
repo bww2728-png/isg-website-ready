@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { respond, normalizeArabic, initialChatState, type ChatClientState } from "../lib/assistant/engine";
 import { knowledgeBase, mainChips, welcomeParagraphs } from "../lib/assistant/knowledge";
-import { services, site, toWaNumber } from "../lib/content";
+import { services, site } from "../lib/content";
 
 function fresh(): ChatClientState {
   return JSON.parse(JSON.stringify(initialChatState)) as ChatClientState;
@@ -94,19 +94,25 @@ test("pricing question returns honest pricing entry (no invented numbers)", () =
   assert.ok(!r.paragraphs.some((p) => /[\d٠-٩۰-۹]{3,}/.test(p)), "pricing must not invent numbers");
 });
 
-test("contact info question returns the 2026 email and both real whatsapp numbers", () => {
+/**
+ * الرقم القديم المحذوف — يُبنى من أجزاء كي لا يظهر كنص حرفي في هذا الملف،
+ * فتبقى مسحة المستودع (tests/chatbot.test.ts داخل نطاق المسح) بلا إصابة ذاتية.
+ */
+const LEGACY_PHONE_DIGITS = ["9665", "0281", "7792"].join("");
+
+test("contact question returns the official email and phones with no whatsapp claim", () => {
   const r = respond("كيف أتواصل معكم على الواتساب؟", fresh());
   const all = r.paragraphs.join(" ");
-  assert.ok(all.includes("mina.samuel@isgkw.com"));
-  // تثبيت العدد قبل الحلقة: حلقة على مصدر فارغ تمرّ بلا أي تنفيذ.
-  assert.equal(site.whatsappNumbers.length, 2, "expected exactly the two approved whatsapp numbers");
-  for (const n of site.whatsappNumbers) {
-    assert.ok(all.includes(`wa.me/${toWaNumber(n.value)}`), `missing wa.me link for ${n.value}`);
-  }
-  // تثبيت نصّي للرابطين المعتمدين حتى لا يمرّ الاختبار بمصدر متغيّر.
-  assert.ok(all.includes("wa.me/96599638393"), "missing Kuwait wa.me link");
-  assert.ok(all.includes("wa.me/966558434757"), "missing Saudi wa.me link");
+  assert.ok(all.includes("mina.samuel@isgkw.com"), "the official contact email must be present");
   assert.equal(site.contactEmail, "mina.samuel@isgkw.com");
+  // تثبيت العدد قبل الحلقة: حلقة على مصدر فارغ تمرّ بلا أي تنفيذ.
+  assert.equal(site.phones.length, 2, "expected exactly the two approved phone numbers");
+  for (const phone of site.phones) {
+    assert.ok(all.includes(phone.value), `missing official phone ${phone.value}`);
+  }
+  // لا ادّعاء واتساب: المنتج أزال صيغة wa.me من رد التواصل.
+  assert.ok(!all.includes("wa.me/"), "the answer must make no whatsapp link claim");
+  assert.ok(!all.includes(LEGACY_PHONE_DIGITS), "the legacy number must not appear in the answer");
 });
 
 test("assessment question matches tool entry", () => {

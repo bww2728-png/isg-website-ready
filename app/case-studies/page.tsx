@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ButtonLink, Chip, Section, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { images } from "@/lib/media";
-import { caseStudies, caseStudyAxes, confidentialityRule, ctas, services } from "@/lib/content";
+import { caseStudies, caseStudyAxes, confidentialityRule, ctas } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "الأعمال",
@@ -69,7 +68,6 @@ export default function CaseStudiesPage() {
       </Section>
 
       {caseStudies.map((cs, index) => {
-        const service = services.find((s) => s.slug === cs.serviceSlug);
         return (
           <Section key={cs.slug} muted={index % 2 === 1}>
             <Reveal>
@@ -125,17 +123,7 @@ export default function CaseStudiesPage() {
               </Reveal>
             </div>
             <Reveal>
-              <p className="note mt-4">
-                {cs.note ?? confidentialityRule}
-                {service ? (
-                  <>
-                    {" — الخدمة المرتبطة: "}
-                    <Link href={`/services/${service.slug}`} style={{ color: "var(--gold-text)", fontWeight: 600 }}>
-                      {service.title}
-                    </Link>
-                  </>
-                ) : null}
-              </p>
+              <p className="note mt-4">{cs.note ?? confidentialityRule}</p>
             </Reveal>
           </Section>
         );

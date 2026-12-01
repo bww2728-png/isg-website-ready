@@ -26,7 +26,7 @@ import {
   teamScale,
   experienceCountries,
 } from "@/lib/content";
-import { images } from "@/lib/media";
+import { images, teamPhotos } from "@/lib/media";
 import { Section, SectionHeading, ButtonLink, Chip } from "@/components/ui";
 import { Media, StatBand } from "@/components/Media";
 import { Icon } from "@/components/Icon";
@@ -494,7 +494,7 @@ export default function Home() {
 
       {/* 11 — الفريق: خمس قيادات + سطر حجم الفريق */}
       <Section id="team" muted>
-        <SectionHeading eyebrow="الفريق" title="من يقود المهمة" description={teamScale} />
+        <SectionHeading eyebrow="القيادة وفريق العمل" title="من يقود المهمة" description={teamScale} />
         <div style={teamGrid}>
           {team.map((member, index) => (
             <Reveal key={member.name} delay={index * 90}>
@@ -502,22 +502,31 @@ export default function Home() {
                 className="card"
                 style={{ padding: 0, height: "100%", display: "flex", flexDirection: "column" }}
               >
-                <div
-                  aria-hidden="true"
-                  style={{
-                    aspectRatio: "4/5",
-                    display: "grid",
-                    placeItems: "center",
-                    background:
-                      "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
-                    color: "var(--gold-soft, #e8d9a8)",
-                    fontSize: "2rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  {member.initials}
-                </div>
+                {member.photo ? (
+                  <Media
+                    image={teamPhotos[member.photo]}
+                    ratio="4/5"
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    rounded
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      aspectRatio: "4/5",
+                      display: "grid",
+                      placeItems: "center",
+                      background:
+                        "linear-gradient(160deg, var(--navy-800, #10243a), var(--navy-950, #050f18))",
+                      color: "var(--gold-soft, #e8d9a8)",
+                      fontSize: "2rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                    }}
+                  >
+                    {member.initials}
+                  </div>
+                )}
                 <div style={{ padding: "1.15rem 1.3rem 1.35rem" }}>
                   <h3>{member.name}</h3>
                   <span className="mini-label">{member.role}</span>

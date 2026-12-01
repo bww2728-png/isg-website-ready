@@ -41,8 +41,8 @@ export function organizationJsonLd() {
         addressLocality: "حي النرجس، الرياض",
         addressRegion: "منطقة الرياض",
       },
-    ],
-    sameAs: [site.linkedin],
+    ]
+    // ملف 2026 لا يذكر رابط LinkedIn رسميًا، لذلك لا يُعلن في البيانات المنظمة حتى تأكيد الشركة.
   };
 }
 

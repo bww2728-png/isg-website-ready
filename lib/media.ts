@@ -1,6 +1,6 @@
 /**
  * فهرس الصور المحلية للموقع — المصدر الوحيد لمسارات الصور ونصوصها البديلة.
- * المسارات ونصوص alt منقولة حرفياً من manifest_final.json (لا تُعاد صياغتها).
+ * نصوص alt وُصفت هنا بدقة بحسب دور الصورة؛ أُضيفت عبارة «صورة توضيحية» لصور المخزون لأن ملف الشركة 2026 لا يحوي صوراً حقيقية لمشاريع الشركة أو عملائها أو منشآتها، وصور القيادات هي الصور الرسمية من صفحة 16.
  * الأبعاد مقيسة من ملفات WebP الفعلية على القرص، وبعضها مُصغّر بعد التصدير
  * فأرقامه تختلف عن أبعاد المصدر المسجلة في الملف.
  * الصور محلية فقط بحكم سياسة CSP: img-src 'self' data: — لا استضافة خارجية.
@@ -20,7 +20,7 @@ export type SiteImage = {
 export const images = {
   hero: {
     path: "/images/hero.webp",
-    alt: "أفق مدينة الرياض — سوق تنمو فيه الشركات",
+    alt: "صورة توضيحية — أفق مدينة الرياض",
     license: "pdm",
     source: "flickr",
     creator: "MNmagic",
@@ -30,7 +30,7 @@ export const images = {
   },
   regional: {
     path: "/images/regional.webp",
-    alt: "واجهة بحرية لمدينة خليجية — حضور إقليمي",
+    alt: "صورة توضيحية — واجهة بحرية لمدينة خليجية",
     license: "by",
     source: "flickr",
     creator: "Francisco Anzola",
@@ -40,7 +40,7 @@ export const images = {
   },
   about: {
     path: "/images/about.webp",
-    alt: "فريق عمل حول طاولة اجتماعات يدرس الأرقام",
+    alt: "صورة توضيحية — فريق عمل حول طاولة اجتماعات يدرس الأرقام",
     license: "cc0",
     source: "stocksnap",
     creator: "Startup Stock Photos",
@@ -50,7 +50,7 @@ export const images = {
   },
   boardroom: {
     path: "/images/boardroom.webp",
-    alt: "قاعة اجتماعات جاهزة للقرار",
+    alt: "صورة توضيحية — قاعة اجتماعات جاهزة للقرار",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -60,7 +60,7 @@ export const images = {
   },
   cfo: {
     path: "/images/cfo.webp",
-    alt: "تقارير مالية وآلة حاسبة على مكتب",
+    alt: "صورة توضيحية — تقارير مالية وآلة حاسبة على مكتب",
     license: "cc0",
     source: "stocksnap",
     creator: "Negative Space",
@@ -70,7 +70,7 @@ export const images = {
   },
   restructuring: {
     path: "/images/restructuring.webp",
-    alt: "خط إنتاج في مصنع بعد إعادة هيكلة التشغيل",
+    alt: "صورة توضيحية — خط إنتاج في مصنع",
     license: "cc0",
     source: "rawpixel",
     creator: "U.S. Department of Agriculture",
@@ -80,7 +80,7 @@ export const images = {
   },
   training: {
     path: "/images/training.webp",
-    alt: "ورشة تدريب مؤسسي أمام شاشة عرض",
+    alt: "صورة توضيحية — ورشة تدريب مؤسسي أمام شاشة عرض",
     license: "cc0",
     source: "rawpixel",
     creator: "Bureau of Educational and Cultural Affairs",
@@ -90,7 +90,7 @@ export const images = {
   },
   investment: {
     path: "/images/investment.webp",
-    alt: "مصافحة بين طرفي صفقة على طاولة عمل",
+    alt: "صورة توضيحية — مصافحة بين طرفي صفقة على طاولة عمل",
     license: "cc0",
     source: "stocksnap",
     creator: "Kristin Hardwick",
@@ -100,7 +100,7 @@ export const images = {
   },
   control: {
     path: "/images/control.webp",
-    alt: "توقيع مستندات ضبط وحوكمة",
+    alt: "صورة توضيحية — توقيع مستندات ضبط وحوكمة",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -110,7 +110,7 @@ export const images = {
   },
   audit: {
     path: "/images/audit.webp",
-    alt: "مراجعة مستندات ومحاضر مالية",
+    alt: "صورة توضيحية — مراجعة مستندات ومحاضر مالية",
     license: "cc0",
     source: "stocksnap",
     creator: "Matt Moloney",
@@ -120,7 +120,7 @@ export const images = {
   },
   warehouse: {
     path: "/images/warehouse.webp",
-    alt: "رفوف مستودع منظمة — إدارة مخزون",
+    alt: "صورة توضيحية — رفوف مستودع منظمة — إدارة مخزون",
     license: "by",
     source: "flickr",
     creator: "USDAgov",
@@ -130,7 +130,7 @@ export const images = {
   },
   restaurants: {
     path: "/images/restaurants.webp",
-    alt: "صالة مطعم — قطاع المطاعم والضيافة",
+    alt: "صورة توضيحية — صالة مطعم — قطاع المطاعم والضيافة",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -140,7 +140,7 @@ export const images = {
   },
   kitchen: {
     path: "/images/kitchen.webp",
-    alt: "مطبخ احترافي — معدات وتشغيل",
+    alt: "صورة توضيحية — مطبخ احترافي — معدات وتشغيل",
     license: "cc0",
     source: "rawpixel",
     creator: "libraryofcongress",
@@ -150,7 +150,7 @@ export const images = {
   },
   oilgas: {
     path: "/images/oilgas.webp",
-    alt: "منشأة صناعية للنفط والغاز",
+    alt: "صورة توضيحية — منشأة صناعية للنفط والغاز",
     license: "cc0",
     source: "rawpixel",
     creator: "Carol M Highsmith",
@@ -160,7 +160,7 @@ export const images = {
   },
   health: {
     path: "/images/health.webp",
-    alt: "رعاية صحية — رعاية المريض",
+    alt: "صورة توضيحية — رعاية صحية — رعاية المريض",
     license: "cc0",
     source: "stocksnap",
     creator: "Direct Media",
@@ -170,7 +170,7 @@ export const images = {
   },
   fintech: {
     path: "/images/fintech.webp",
-    alt: "بطاقة دفع وهاتف — تقنية مالية",
+    alt: "صورة توضيحية — بطاقة دفع وهاتف — تقنية مالية",
     license: "cc0",
     source: "flickr",
     creator: "rkztcxab30",
@@ -180,7 +180,7 @@ export const images = {
   },
   ai: {
     path: "/images/ai.webp",
-    alt: "ممر خوادم مركز بيانات",
+    alt: "صورة توضيحية — ممر خوادم مركز بيانات",
     license: "cc0",
     source: "rawpixel",
     creator: "U.S. Department of Energy",
@@ -190,7 +190,7 @@ export const images = {
   },
   legal: {
     path: "/images/legal.webp",
-    alt: "مجلدات قانونية في مكتب محاماة",
+    alt: "صورة توضيحية — مجلدات قانونية في مكتب محاماة",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -200,7 +200,7 @@ export const images = {
   },
   retail: {
     path: "/images/retail.webp",
-    alt: "رفوف متجر تجزئة",
+    alt: "صورة توضيحية — رفوف متجر تجزئة",
     license: "cc0",
     source: "stocksnap",
     creator: "Mali Maeder",
@@ -210,7 +210,7 @@ export const images = {
   },
   manufacturing: {
     path: "/images/manufacturing.webp",
-    alt: "ماكينة تصنيع دقيقة",
+    alt: "صورة توضيحية — ماكينة تصنيع دقيقة",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -220,7 +220,7 @@ export const images = {
   },
   vending: {
     path: "/images/vending.webp",
-    alt: "آلة بيع ذاتي — تشغيل آلي",
+    alt: "صورة توضيحية — آلة بيع ذاتي — تشغيل آلي",
     license: "cc0",
     source: "stocksnap",
     creator: "Tim Sullivan",
@@ -230,7 +230,7 @@ export const images = {
   },
   natural: {
     path: "/images/natural.webp",
-    alt: "شتلة في تربة — منتجات طبيعية",
+    alt: "صورة توضيحية — شتلة في تربة — منتجات طبيعية",
     license: "cc0",
     source: "rawpixel",
     creator: null,
@@ -240,7 +240,7 @@ export const images = {
   },
   media: {
     path: "/images/media.webp",
-    alt: "كاميرا تصوير — إعلام وإنتاج فني",
+    alt: "صورة توضيحية — كاميرا تصوير — إعلام وإنتاج فني",
     license: "cc0",
     source: "stocksnap",
     creator: "Jakob Owens",
@@ -250,7 +250,7 @@ export const images = {
   },
   contact: {
     path: "/images/contact.webp",
-    alt: "أفق مدينة خليجية عند الغروب",
+    alt: "صورة توضيحية — أفق مدينة خليجية عند الغروب",
     license: "by",
     source: "flickr",
     creator: "JackVersloot",
@@ -290,16 +290,17 @@ export const articleCovers: Record<string, ImageKey> = {
 
 export const articleCoverFallback: ImageKey = "training";
 
-export type TeamKey = "mina" | "ahmed-ashraf" | "saudi-bd" | "data";
+export type TeamKey = "mina-samuel" | "ahmed-ashraf" | "ilyia-boutros" | "yasmin-rajab" | "abdullah-ayyad";
 
 /**
- * صور الفريق. ملف manifest_final.json لا يحمل بيانات ترخيص لها، لذلك تُعامل
- * كأصول داخلية مخصّصة للمشروع (license: "internal") ولا تدخل في صفحة الحقوق.
+ * مصدر الصور صفحة 16 من ملف الشركة 2026؛ الصور المضمّنة في الصفحة استُخرجت
+ * وقُورنت بالملفات المحلية بارتباط 1.000؛ أسماء الملفات القديمة (ayman / saudi-bd / data)
+ * أُبقيت كما هي لتجنب تغيير أصول ثنائية، ومفاتيح الخمسة في `lib/content.ts` مربوطة بأسماء الأشخاص الصحيحة.
  */
 export const teamPhotos: Record<TeamKey, SiteImage> = {
-  mina: {
+  "mina-samuel": {
     path: "/team/mina.webp",
-    alt: "مينا صموئيل — الرئيس التنفيذي",
+    alt: "مينا صموئيل عبد الملك — الرئيس التنفيذي",
     license: "internal",
     source: null,
     creator: null,
@@ -317,9 +318,9 @@ export const teamPhotos: Record<TeamKey, SiteImage> = {
     w: 395,
     h: 493,
   },
-  "saudi-bd": {
-    path: "/team/saudi-bd.webp",
-    alt: "مدير تطوير الأعمال — السعودية",
+  "ilyia-boutros": {
+    path: "/team/ayman.webp",
+    alt: "إيليا بطرس — مدير تطوير الأعمال — الكويت",
     license: "internal",
     source: null,
     creator: null,
@@ -327,9 +328,19 @@ export const teamPhotos: Record<TeamKey, SiteImage> = {
     w: 395,
     h: 493,
   },
-  data: {
+  "yasmin-rajab": {
+    path: "/team/saudi-bd.webp",
+    alt: "ياسمين رجب — مدير تطوير الأعمال — السعودية",
+    license: "internal",
+    source: null,
+    creator: null,
+    landing: null,
+    w: 395,
+    h: 493,
+  },
+  "abdullah-ayyad": {
     path: "/team/data.webp",
-    alt: "مدير تحليل البيانات المالية",
+    alt: "عبدالله عياد — مدير تحليل البيانات المالية",
     license: "internal",
     source: null,
     creator: null,

@@ -9,9 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import {
   services,
-  caseStudies,
   professionalLimits,
-  confidentialityRule,
   investmentReadiness,
   internalAudit,
   hrRestructuring,
@@ -41,8 +39,6 @@ export default async function ServicePage({
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
-
-  const relatedCases = caseStudies.filter((cs) => cs.serviceSlug === service.slug);
 
   return (
     <>
@@ -314,30 +310,6 @@ export default async function ServicePage({
                       {component}
                     </p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {relatedCases.length > 0 ? (
-        <section className="section section-muted">
-          <div className="container">
-            <SectionHeading
-              eyebrow="أعمال ذات صلة"
-              title="حالات مجهولة الهوية تشرح المنهجية"
-              description={relatedCases[0].note ?? confidentialityRule}
-            />
-            <div className="grid-2">
-              {relatedCases.map((cs, index) => (
-                <Reveal key={cs.slug} delay={index * 70}>
-                  <Link href="/case-studies" style={{ textDecoration: "none", color: "inherit" }}>
-                    <div className="card accent-top">
-                      <h3 style={{ fontSize: "1.1rem" }}>{cs.title}</h3>
-                      <p className="mt-2" style={{ marginBottom: 0 }}>{cs.context} — {cs.sector}</p>
-                    </div>
-                  </Link>
                 </Reveal>
               ))}
             </div>

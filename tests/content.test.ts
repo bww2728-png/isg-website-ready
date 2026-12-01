@@ -120,7 +120,7 @@ test("services: internal audit is a capability, not a sixth service", () => {
 
 // ---------- الفريق ----------
 
-test("team: five named leaders with roles, initials, no unverified photo", () => {
+test("team: five named leaders with roles, initials and their verified page-16 photo", () => {
   assert.equal(team.length, 5, "the 2026 profile names five leaders");
   assert.deepEqual(
     team.map((m) => m.name),
@@ -132,10 +132,9 @@ test("team: five named leaders with roles, initials, no unverified photo", () =>
     assert.ok(member.city.trim().length > 0, `city empty for ${member.name}`);
     assert.ok(member.experience.trim().length > 0, `experience empty for ${member.name}`);
     assert.ok(member.initials.trim().length > 0, `initials empty for ${member.name}`);
-    if (member.photo !== undefined) {
-      assert.ok(hasTeamPhoto(member.photo), `unknown team photo "${member.photo}" for ${member.name}`);
-    }
-    assert.equal(member.photo, undefined, `photo must stay undefined until verified for ${member.name}`);
+    // القيادات الخمسة تحمل الآن صورتها المؤكدة المقتبسة من صفحة 16 من الملف التعريفي.
+    assert.ok(member.photo !== undefined, `photo missing for ${member.name}`);
+    assert.ok(hasTeamPhoto(member.photo), `unknown team photo "${member.photo}" for ${member.name}`);
   }
 });
 
@@ -239,8 +238,8 @@ test("proofStats: four official figures, no unconfirmed sector total", () => {
   assert.ok(figures.includes("15"), "the 15-specialist figure is missing");
   assert.ok(figures.includes("4"), "the 4-years-in-Kuwait figure is missing");
   assert.ok(
-    proofStats.some((stat) => stat.label === "دول حضور" && stat.value === "3"),
-    "the three-country presence figure must be stated as «دول حضور» = 3",
+    proofStats.some((stat) => stat.label === "نقاط حضور معلنة" && stat.value === "3"),
+    "the three-point figure must be stated as declared presence points «نقاط حضور معلنة» = 3",
   );
   assert.equal(
     proofStats.some((stat) => stat.value === "4" && stat.label.includes("دول")),
