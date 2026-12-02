@@ -15,17 +15,18 @@ export function Logo({ priority = false }: LogoProps) {
     <Link href="/" className="brand" aria-label={`${site.nameAr} ${site.shortcut} ${site.tagline}`}>
       <span className="brand-logo" aria-hidden="true">
         <Image
-          src="/logo.jpg"
+          src="/logo-full.webp"
           alt=""
-          width={100}
-          height={156}
+          width={360}
+          height={602}
+          sizes="64px"
           priority={priority}
-          quality={90}
+          quality={92}
           style={{ width: "100%", height: "100%", objectFit: "contain" }}
         />
       </span>
       <span className="brand-word">
-        {site.nameAr}
+        <span>ISG</span>
         <small>{site.tagline}</small>
       </span>
     </Link>
