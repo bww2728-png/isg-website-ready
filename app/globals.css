@@ -307,25 +307,24 @@ html:has(> body) { background: var(--surface); }
   transition: box-shadow var(--t-med) var(--ease), background-color var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
 }
 .site-header.scrolled { background: rgba(255, 255, 255, 0.96); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
-.nav { min-height: 108px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 
 /* Brand / Logo */
 .brand { display: inline-flex; align-items: center; gap: 0.75rem; font-weight: 700; color: var(--navy-800); flex-shrink: 0; }
 .brand-logo {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 97px;
-  border-radius: 8px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
   background: #fff;
   border: 1px solid var(--border, #e5eaf0);
   overflow: hidden;
   flex-shrink: 0;
 }
-.footer-brand .brand-logo { width: 62px; height: 104px; border-radius: 8px; }
+.footer-brand .brand-logo { width: 54px; height: 54px; border-radius: 12px; }
 [data-theme="dark"] .brand-logo { border-color: rgba(255, 255, 255, 0.15); }
 .brand-word { display: flex; flex-direction: column; line-height: 1.35; }
-.brand-word > span { font-size: 1.1rem; letter-spacing: 0.1em; line-height: 1.1; }
 .brand-word small { color: var(--gold-700); font-family: var(--font-latin); font-size: 0.58rem; letter-spacing: 0.14em; font-weight: 600; display: block; }
 
 /* Nav links */
