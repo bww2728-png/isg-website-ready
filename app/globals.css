@@ -314,15 +314,17 @@ html:has(> body) { background: var(--surface); }
 .brand-logo {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  height: 58px;
+  width: auto;
+  aspect-ratio: 309 / 438;
+  padding: 4px 5px;
   border-radius: 10px;
   background: #fff;
   border: 1px solid var(--border, #e5eaf0);
-  overflow: hidden;
+  box-sizing: border-box;
   flex-shrink: 0;
 }
-.footer-brand .brand-logo { width: 54px; height: 54px; border-radius: 12px; }
+.footer-brand .brand-logo { height: 76px; width: auto; aspect-ratio: 309 / 438; padding: 5px 6px; border-radius: 12px; }
 [data-theme="dark"] .brand-logo { border-color: rgba(255, 255, 255, 0.15); }
 .brand-word { display: flex; flex-direction: column; line-height: 1.35; }
 .brand-word small { color: var(--gold-700); font-family: var(--font-latin); font-size: 0.58rem; letter-spacing: 0.14em; font-weight: 600; display: block; }

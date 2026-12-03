@@ -18,6 +18,14 @@ import {
   values,
   ctas,
   nextSteps,
+  nextStepsIntro,
+  businessTransformation,
+  executionPartner,
+  regionalExpansion,
+  teamModels,
+  integrityStatement,
+  whoWeServeIntro,
+  reportsStatement,
   proofStats,
   presence,
   standards,
@@ -94,12 +102,12 @@ export default function Home() {
           <div className="hero-grid">
             <Reveal>
               <span className="eyebrow">
-                {site.tagline} — {site.activity}
+                {site.heroSubtitle}
               </span>
               <h1>
                 {site.heroTitle[0]} <span>{site.heroTitle[1]}</span>
               </h1>
-              <p className="lead">{site.descriptor}</p>
+              <p className="lead">{site.heroDescription}</p>
               <div className="actions">
                 <ButtonLink href="/contact" icon="arrow-left">
                   {ctas.consultation}
@@ -127,7 +135,7 @@ export default function Home() {
                   }}
                 >
                   <Icon name="compass" size={20} />
-                  من التشخيص إلى التنفيذ
+                  {site.heroBadge}
                 </h2>
                 <ul className="hero-card-list">
                   {supportElements.map((item) => (
@@ -366,7 +374,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="الجمهور"
           title="القرار المطلوب أهم من حجم الشركة"
-          description="نبدأ من موضع الشركة الحالي وما يحتاجه قرار المالك أو الإدارة الآن، ثم نصمم مساراً عملياً يناسب المرحلة."
+          description={whoWeServeIntro}
         />
         <div className="grid-4">
           {audiences.map((audience, index) => (
@@ -390,7 +398,8 @@ export default function Home() {
       <Section muted>
         <SectionHeading
           eyebrow="القيمة"
-          title="لا تكتفي تقاريرنا بوصف ما حدث؛ بل توضح القرار المطلوب بعده"
+          title={reportsStatement.title}
+          description={reportsStatement.text}
         />
         <div className="grid-3">
           {deliverables.map((item, index) => (
@@ -409,7 +418,7 @@ export default function Home() {
       <Section>
         <SectionHeading
           eyebrow="لماذا تثق بنا"
-          title="السرية أساس كل علاقة عمل"
+          title={integrityStatement.title}
           description={confidentialityRule}
         />
         <Reveal>
@@ -426,6 +435,41 @@ export default function Home() {
               </Chip>
             ))}
           </div>
+        </Reveal>
+      </Section>
+
+      {/* 9.5 — التحوّل المؤسسي وحلول الفريق (صفحة 6 من الملف التعريفي) */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="شريك في التنفيذ"
+          title={executionPartner.title}
+          description={executionPartner.text}
+        />
+        <Reveal>
+          <div className="cta" style={{ marginBottom: "2rem" }}>
+            <div>
+              <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>{businessTransformation.eyebrow}</span>
+              <h3 style={{ color: "#fff", marginTop: "0.5rem" }}>{businessTransformation.title}</h3>
+              <p style={{ marginBottom: 0 }}>{businessTransformation.text}</p>
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid-3">
+          {teamModels.map((model, index) => (
+            <Reveal key={model.title} delay={index * 90}>
+              <div className="card accent-top" style={{ height: "100%" }}>
+                <span className="number">0{index + 1}</span>
+                <span className="mini-label">{model.badge}</span>
+                <h3>{model.title}</h3>
+                <p style={{ marginBottom: 0 }}>{model.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={120}>
+          <blockquote className="quote mt-6" style={{ margin: "1.5rem 0 0" }}>
+            <strong>{executionPartner.closingTitle}</strong> — {executionPartner.closingText}
+          </blockquote>
         </Reveal>
       </Section>
 
@@ -461,13 +505,12 @@ export default function Home() {
         <div className="container">
           <div className="grid-2" style={{ alignItems: "center" }}>
             <div>
-              <span className="eyebrow">الحضور الإقليمي</span>
+              <span className="eyebrow">التوسع الإقليمي</span>
               <h2 style={{ color: "#fff", fontSize: "var(--fs-display)", margin: "1rem 0" }}>
-                المنهج ذاته في كل موقع
+                {regionalExpansion.title}
               </h2>
               <p className="lead" style={{ color: "#d6e0ea" }}>
-                تبدأ المهمة من المقر وتنتهي عند فريق يعمل داخل الشركة؛ الخطة والمتابعة تجريان بالطريقة
-                نفسها في كل موقع.
+                {regionalExpansion.text}
               </p>
             </div>
             <ul role="list" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.85rem" }}>
@@ -573,7 +616,7 @@ export default function Home() {
               />
             </div>
             <div>
-              <h2>{ctas.evaluate}</h2>
+              <h2>{nextStepsIntro}</h2>
               <p>ابدأ بحوار أول يتحول إلى نقطة بداية عملية: قرار أو أولوية أو مسار جاهزية واضح.</p>
               <ol role="list" style={{ margin: "0.75rem 0 1rem", paddingInlineStart: "1.2rem", listStyle: "none", display: "grid", gap: "0.35rem" }}>
                 {nextSteps.map((step, index) => (

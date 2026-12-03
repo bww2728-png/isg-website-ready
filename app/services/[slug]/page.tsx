@@ -220,7 +220,7 @@ export default async function ServicePage({
         <>
           <section className="section section-muted">
             <div className="container">
-              <SectionHeading eyebrow="أبعاد الجاهزية" title="ما يُقيَّم قبل عرض الشركة على المستثمر" />
+              <SectionHeading eyebrow="أبعاد الجاهزية" title="نجهّز ملفك الاستثماري ليجتاز الفحص النافي للجهالة بثقة." description={investmentReadiness.intro} />
               <ul className="list-check" role="list">
                 {investmentReadiness.dimensions.map((dimension) => (
                   <li key={dimension}>{dimension}</li>

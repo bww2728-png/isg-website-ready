@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { site } from "@/lib/content";
+import { site, presence, nextSteps, nextStepsIntro } from "@/lib/content";
 import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
@@ -73,7 +73,15 @@ export default function ContactPage() {
                   </div>
                 ))}
               </div>
-              <p className="note mt-6">كل المسارات تبدأ بالنموذج؛ سنوجهك للخطوة الأنسب لمرحلة شركتك.</p>
+              <p className="note mt-6">{nextStepsIntro}</p>
+              <ol role="list" style={{ margin: "0.75rem 0 0", paddingInlineStart: 0, listStyle: "none", display: "grid", gap: "0.35rem" }}>
+                {nextSteps.map((step, i) => (
+                  <li key={step.title} className="note">
+                    <strong style={{ color: "var(--gold-700)", marginInlineEnd: "0.4rem" }}>0{i + 1}</strong>
+                    {step.title}
+                  </li>
+                ))}
+              </ol>
             </div>
           </Reveal>
 
@@ -113,6 +121,9 @@ export default function ContactPage() {
           ))}
         </div>
         <p className="note mt-4">الأرقام أعلاه هي أرقام الاتصال الرسمية الواردة في ملف الشركة 2026، ولا يتوفر تأكيد رسمي على توفّر خدمة واتساب عليها.</p>
+        <p className="note mt-2">
+          المواقع المعلنة: {presence.map((p) => `${p.city} (${p.role} — ${p.status})`).join(" · ")}.
+        </p>
         <p className="note mt-8">
           تُعالج بياناتك بحد أدنى لغرض الرد على طلبك فقط، وفق سياسة الخصوصية.
         </p>

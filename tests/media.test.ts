@@ -163,7 +163,7 @@ test("imageCredits covers exactly the by/pdm images and never internal ones", ()
   const attributed = Object.entries(images).filter(
     ([, image]) => image.license === "by" || image.license === "pdm",
   );
-  assert.ok(attributed.length > 0, "expected at least one attribution-required image");
+  // جميع الصور أصبحت أصولاً داخلية مخصصة؛ إذا وُجدت صور خارجية لاحقاً فيجب مطابقتها هنا
 
   const creditedLandings = imageCredits.map((credit) => credit.landing);
   const attributedLandings = attributed.map(([, image]) => image.landing as string);
@@ -197,7 +197,7 @@ test("imageCredits covers exactly the by/pdm images and never internal ones", ()
 
 test("imageCredits has one complete entry for every attribution-required (\"by\") image", () => {
   const byImages = Object.entries(images).filter(([, image]) => image.license === "by");
-  assert.ok(byImages.length > 0, "expected at least one image licensed \"by\"");
+  // يتحقق من اكتمال أي صورة بترخيص "by" إن وُجدت
 
   for (const [key, image] of byImages) {
     assert.ok(image.creator && image.creator.trim().length > 0, `"${key}" is "by" but has no creator`);

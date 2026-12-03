@@ -4,6 +4,9 @@
  */
 import {
   site,
+  standards,
+  businessTransformation,
+  regionalExpansion,
   services,
   pillars,
   journey,
@@ -28,11 +31,17 @@ export type ChatChip = { label: string; message: string };
 export type KnowledgeEntry = {
   id: string;
   title: string;
+  titleEn?: string;
+  sourceRef?: string;
+  effectiveDate?: string;
   /** كلمات قوية: مطابقة أي منها تمنح 3 نقاط. تُخزن بعد التطبيع العربي. */
   strong: string[];
   /** كلمات ضعيفة: كل مطابقة فريدة تمنح نقطة واحدة. */
   weak: string[];
   paragraphs: string[];
+  enParagraphs?: string[];
+  briefAr?: string;
+  briefEn?: string;
   links?: ChatLink[];
   chips?: ChatChip[];
   /** فقرات إضافية تُعرض عند طلب "المزيد" عن الموضوع نفسه. */
@@ -50,12 +59,23 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "about",
     title: "عن ISG",
-    strong: ["من انتم", "عن الشركه", "من هي", "عن isg", "تعريف بالشركه", "شركتكم"],
+    titleEn: "About ISG",
+    sourceRef: "ISG Company Profile 2026 — صفحات 1–3",
+    effectiveDate: "2026-01-01",
+    briefAr: "ISG شريك استشاري لهيكلة الشركات وتطوير أعمالها وتحوّلها الرقمي والمالي في الكويت والسعودية وقطر.",
+    briefEn: "ISG is a Business & Financial Advisory partner specializing in corporate restructuring, management consulting, business development, and investment readiness across Kuwait, Saudi Arabia, and Qatar.",
+    enParagraphs: [
+      "ISG (Innovative Solutions Gate — Business & Financial Advisory) is a consulting partner for corporate restructuring, business development, and digital & financial transformation.",
+      "We work with startups, SMEs, family businesses, and large enterprises across Kuwait (4 years in market, HQ), Saudi Arabia (Al-Narjis Riyadh branch opening before end of 2026), and Qatar.",
+      "Our 4-step philosophy: Diagnosis -> Qualification -> Training -> Empowerment.",
+    ],
+    strong: ["who are you", "about isg", "about company", "من انتم", "عن الشركه", "من هي", "عن isg", "تعريف بالشركه", "شركتكم"],
     weak: ["شريك", "تنفيذي", "هويه", "نبذه", "تتعاملون", "بوابه"],
     paragraphs: [
       site.descriptor,
       site.positioning,
       site.impression,
+      `${businessTransformation.title}: ${businessTransformation.text}`,
     ],
     links: [
       { label: "عن ISG", href: "/about" },
@@ -73,9 +93,17 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "presence",
     title: "الحضور الجغرافي",
-    strong: ["حضور", "فروع", "فرع", "مقر", "اين تتواجدون", "وين تتواجدون", "مكاتب", "الرياض", "النرجس"],
+    titleEn: "Regional Presence",
+    sourceRef: "ISG Company Profile 2026 — صفحة 17",
+    effectiveDate: "2026-01-01",
+    enParagraphs: [
+      "Declared presence: Kuwait (Headquarters — active), Riyadh Al-Narjis District, Saudi Arabia (opening before end of 2026), and Qatar (active projects).",
+      "Project experience covers 4 GCC countries: Kuwait, Saudi Arabia, UAE, and Qatar.",
+    ],
+    strong: ["where", "location", "office", "riyadh", "kuwait", "qatar", "حضور", "فروع", "فرع", "مقر", "اين تتواجدون", "وين تتواجدون", "مكاتب", "الرياض", "النرجس"],
     weak: ["قطر", "الكويت", "السعودية", "الامارات"],
     paragraphs: [
+      regionalExpansion.text,
       `نقاط الحضور المعلنة: ${presence.map((p) => `${p.city} — ${p.role} (${p.status})`).join(" · ")}.`,
       `دول نماذج أعمالنا وخبراتنا — وليست نقاط حضور — هي: ${experienceCountries.join("، ")}.`,
     ],
@@ -88,7 +116,19 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "services-overview",
     title: "الخدمات",
-    strong: ["خدماتكم", "ماذا تقدمون", "الخدمات", "تقدمون", "تخدمون", "خدماتكم؟"],
+    titleEn: "Advisory Services",
+    sourceRef: "ISG Company Profile 2026 — صفحة 7",
+    effectiveDate: "2026-01-01",
+    enParagraphs: [
+      "ISG delivers 6 integrated advisory units:",
+      "01 Financial Advisory & Fractional CFO — turning numbers into actionable profit and liquidity decisions.",
+      "02 Restructuring & Business Development — redesigning operating, financial, and organizational models.",
+      "03 Institutional Training & Qualification — building internal team capability that lasts.",
+      "04 Investment Readiness & Deal Support — preparing companies to face investors with confidence.",
+      "05 Internal Control & Risk Management — evaluating internal controls, risk, and compliance (KSA internal audit accreditation is currently in progress).",
+      "06 Investment File & Deal Readiness — preparing investment memorandums and Due Diligence data rooms.",
+    ],
+    strong: ["services", "what do you do", "advisory", "خدماتكم", "ماذا تقدمون", "الخدمات", "تقدمون", "تخدمون", "خدماتكم؟"],
     weak: ["خدمه", "خدمات", "عروضكم", "اعمالكم"],
     paragraphs: [
       "نقدّم ست خدمات رسمية تغطي رحلة الشركة: الاستشارات المالية والمدير المالي الخارجي، وإعادة الهيكلة وتطوير الأعمال، والتدريب والتأهيل المؤسسي، والجاهزية الاستثمارية ودعم الصفقات، والرقابة الداخلية وإدارة المخاطر، والملف الاستثماري والجاهزية للصفقات:",
@@ -103,7 +143,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "service-cfo",
     title: cfo.title,
-    strong: ["cfo", "المدير المالي", "مدير مالي", "cfo خارجي", "خدمه ماليه"],
+    strong: ["fractional cfo", "financial advisory", "cfo", "المدير المالي", "مدير مالي", "cfo خارجي", "خدمه ماليه"],
     weak: ["مالي", "تقارير", "سيوله", "ربحيه", "موازنه", "تدفقات", "مؤشرات ماليه", "مجلس اداره"],
     paragraphs: [
       `${cfo.title} — ${cfo.promise}`,
@@ -121,7 +161,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "service-restructuring",
     title: restructuring.title,
-    strong: ["اعاده هيكله", "اعادة هيكلة", "هيكله", "خسائر", "تعافي", "تطوير اعمال"],
+    strong: ["restructuring", "turnaround", "losses", "اعاده هيكله", "اعادة هيكلة", "هيكله", "خسائر", "تعافي", "تطوير اعمال"],
     weak: ["هوامش", "تكاليف", "تسعير", "تسريب", "كفاءه", "نموذج تشغيلي", "مصروفات"],
     paragraphs: [
       `${restructuring.title} — ${restructuring.promise}`,
@@ -143,7 +183,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "service-training",
     title: training.title,
-    strong: ["تدريب", "تأهيل", "تاهيل", "ورش", "نقل قدره", "برامج تدريبيه"],
+    strong: ["training", "upskilling", "capacity building", "تدريب", "تأهيل", "تاهيل", "ورش", "نقل قدره", "برامج تدريبيه"],
     weak: ["فرق", "قدرات", "محاسبه", "موازنات", "قراءه التقارير", "تدريب الموظفين"],
     paragraphs: [
       `${training.title} — ${training.promise}`,
@@ -165,7 +205,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "service-investment",
     title: investment.title,
-    strong: ["استثمار", "مستثمر", "تمويل", "ملف استثماري", "جاهزيه استثماريه", "صفقه", "استثماريه"],
+    strong: ["investment readiness", "due diligence", "fundraising", "استثمار", "مستثمر", "تمويل", "ملف استثماري", "جاهزيه استثماريه", "صفقه", "استثماريه"],
     weak: ["نموذج مالي", "تقييم", "تفاوض", "عروض", "فرصه", "مستثمرين"],
     paragraphs: [
       `${investment.title} — ${investment.promise}`,
@@ -188,7 +228,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "service-internal-control",
     title: services[4].title,
-    strong: ["رقابه داخليه", "اداره المخاطر", "المراجعه الداخليه", "امتثال", "ضوابط داخليه"],
+    strong: ["internal control", "internal audit", "risk management", "رقابه داخليه", "اداره المخاطر", "المراجعه الداخليه", "امتثال", "ضوابط داخليه"],
     weak: ["رقابه", "مخاطر", "سياسات", "صلاحيات", "مجلس اداره", "ملاحظات"],
     paragraphs: [
       `${services[4].title} — ${services[4].promise}`,
@@ -218,9 +258,32 @@ export const knowledgeBase: KnowledgeEntry[] = [
     chips: [{ label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" }],
   },
   {
+    id: "business-transformation",
+    title: businessTransformation.title,
+    strong: ["التحول المؤسسي", "التحول الرقمي", "الذكاء الاصطناعي", "اتمته", "erp", "business transformation"],
+    weak: ["نظم حديثه", "تقارير", "كفاءه", "بيانات", "دورات عمل"],
+    paragraphs: [
+      `${businessTransformation.eyebrow} — ${businessTransformation.title}`,
+      businessTransformation.text,
+      `المعيار المرجعي: ${standards.join(" و")}.`,
+    ],
+    links: [{ label: "عن ISG", href: "/about" }, { label: "الخدمات", href: "/services" }],
+    chips: [
+      { label: "ساعدني أختار الخدمة", message: "ساعدني أختار الخدمة المناسبة" },
+      { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
+    ],
+  },
+  {
     id: "pricing",
     title: "التكلفة والأسعار",
-    strong: ["اسعار", "تكلفه", "كم تاخذون", "رسوم", "تكاليف الخدمه", "سعر الخدمه", "سعر الاستشاره", "سعر الجلسه", "كم تكلفه", "كم التكلفه", "بكم الخدمه"],
+    titleEn: "Pricing & Engagement Scope",
+    sourceRef: "ISG Company Profile 2026 — صفحة 18",
+    effectiveDate: "2026-01-01",
+    enParagraphs: [
+      "Fees are not published as fixed packages because scope depends on company size, complexity, and required deliverables.",
+      "Every engagement starts with an initial diagnostic session to assess your current state and define a tailored scope.",
+    ],
+    strong: ["price", "pricing", "cost", "fees", "how much", "اسعار", "تكلفه", "كم تاخذون", "رسوم", "تكاليف الخدمه", "سعر الخدمه", "سعر الاستشاره", "سعر الجلسه", "كم تكلفه", "كم التكلفه", "بكم الخدمه"],
     weak: ["مجانا", "مجاني", "دفع"],
     paragraphs: [
       "لا تُعلن الأسعار على الموقع؛ لأن نطاق العمل يختلف من شركة إلى أخرى حسب حجم التحدي والمحاور المطلوبة.",
@@ -235,7 +298,15 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "contact",
     title: "التواصل",
-    strong: ["كيف اتواصل", "تواصل معكم", "واتساب", "واتس", "ايميل", "ايميلكم", "بريدكم", "البريد الالكتروني", "رقم الهاتف", "بيانات التواصل", "اريد التواصل"],
+    titleEn: "Contact Information",
+    sourceRef: "ISG Company Profile 2026 — صفحتا 16 و18",
+    effectiveDate: "2026-01-01",
+    enParagraphs: [
+      `Email: ${site.contactEmail}`,
+      `Official phone lines: ${site.phones.map((p) => `${p.country} ${p.value}`).join(" · ")}`,
+      "You can also request a consultation or human advisor follow-up directly here in chat or via /contact.",
+    ],
+    strong: ["contact", "email", "phone", "call", "كيف اتواصل", "تواصل معكم", "واتساب", "واتس", "ايميل", "ايميلكم", "بريدكم", "البريد الالكتروني", "رقم الهاتف", "بيانات التواصل", "اريد التواصل"],
     weak: ["اتصال", "تواصل", "بريد", "هاتف", "مواعيد"],
     paragraphs: [
       `البريد الإلكتروني: ${site.contactEmail}`,
@@ -390,10 +461,28 @@ export const mainChips: ChatChip[] = [
   { label: "كم التكلفة؟", message: "كم تكلفة خدماتكم؟" },
   { label: "كيف أتواصل معكم؟", message: "كيف أتواصل معكم؟" },
   { label: "أداة التقييم الذاتي", message: "أخبرني عن أداة التقييم الذاتي" },
+  { label: "ساعدني أختار الخدمة", message: "ساعدني أختار الخدمة المناسبة" },
 ];
 
 /** رد الأمان عند السقوط خارج النطاق. */
 export const fallbackParagraphs = [
   "هذا السؤال خارج ما يمكنني الإجابة عنه بدقة من محتوى الموقع — ولن أخمّن إجابة.",
   "استطيع مساعدتك في: الخدمات الست، القطاعات، التكلفة وطريقة التسعير، أداة التقييم الذاتي، دراسات الحالة، المقالات، الفريق، السرية والخصوصية، أو تسجيل بياناتك للتواصل.",
+];
+
+export const welcomeParagraphsEn = [
+  "Welcome. I am the ISG Business & Financial Advisory Assistant — I answer exclusively from ISG's approved official profile and services, without guessing.",
+  "How can I help you today?",
+];
+
+export const mainChipsEn: ChatChip[] = [
+  { label: "Our Services", message: "What are your services?" },
+  { label: "Pricing & Scope", message: "How much do your services cost?" },
+  { label: "Contact Us", message: "How can I contact you?" },
+  { label: "Help Me Choose", message: "Help me choose the right service" },
+];
+
+export const fallbackParagraphsEn = [
+  "This question falls outside ISG's approved public profile or lacks sufficient verified information.",
+  "I can help you with ISG's 6 advisory services, methodology, industries, case studies, regional presence, or connect you directly with a human advisor.",
 ];

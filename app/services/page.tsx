@@ -4,12 +4,12 @@ import { Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
-import { services, deliverableCategories, deliverablesNote, site } from "@/lib/content";
+import { services, deliverableCategories, deliverablesSubtitle, deliverablesNote, site } from "@/lib/content";
 import { images } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "الخدمات",
-  description: `${services.length} وحدات واضحة، وكل وحدة تبيع نتيجة مختلفة. نربط كل تدخل بنتيجة قابلة للتفسير وما تتطلبه المرحلة التالية.`,
+  description: "وحدات عمل واضحة، وكل وحدة تحقق نتيجة مختلفة. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار.",
 };
 
 export default function ServicesPage() {
@@ -35,13 +35,13 @@ export default function ServicesPage() {
           <span className="eyebrow">{site.tagline}</span>
           <h1>الخدمات</h1>
           <p className="lead">
-            {`${services.length} وحدات واضحة، وكل وحدة تبيع نتيجة مختلفة. لا نبيع قائمة خدمات تقليدية. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار.`}
+            لا نقدم قائمة خدمات تقليدية. نربط كل تدخل بنتيجة قابلة للتفسير، وبما تتطلبه المرحلة التالية من جاهزية أو قرار.
           </p>
         </div>
       </div>
 
       <Section>
-        <SectionHeading eyebrow="الخدمات" title={`${services.length} وحدات واضحة، وكل وحدة تبيع نتيجة مختلفة.`} />
+        <SectionHeading eyebrow="خدماتنا" title="وحدات عمل واضحة، وكل وحدة تحقق نتيجة مختلفة." />
         <div className="grid-2">
           {services.map((service, index) => (
             <Reveal key={service.slug} delay={(index % 2) * 90}>
@@ -74,9 +74,9 @@ export default function ServicesPage() {
       {/* المخرجات — تسع فئات من الملف التعريفي 2026 (صفحة 10) بعناصرها الحرفية. */}
       <Section id="deliverables">
         <SectionHeading
-          eyebrow="المخرجات"
-          title="تسع فئات من المخرجات"
-          description={deliverablesNote}
+          eyebrow="ما نسلّمه · مخرجات العمل"
+          title="مخرجات جاهزة للقرار والتطبيق."
+          description={`${deliverablesSubtitle} ${deliverablesNote}`}
         />
         <div className="grid-3">
           {deliverableCategories.map((category, index) => (

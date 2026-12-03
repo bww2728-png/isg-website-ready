@@ -42,16 +42,16 @@ export function formatRiyadhNow(): string {
 }
 
 function buildSubject(data: ContactEmailInput): string {
-  return `طلب تواصل: ${data.name} — ISG Advisory`;
+  return `طلب تواصل: ${escapeHtml(data.name)} — ISG Advisory`;
 }
 
 export function buildText(data: ContactEmailInput): string {
   const lines = [
     "طلب تواصل جديد — ISG Advisory",
     "",
-    `الاسم: ${data.name}`,
-    `البريد: ${data.email}`,
-    `مرحلة الشركة: ${data.stage}`,
+    `الاسم: ${escapeHtml(data.name)}`,
+    `البريد: ${escapeHtml(data.email)}`,
+    `مرحلة الشركة: ${escapeHtml(data.stage)}`,
     `وقت الاستلام: ${formatRiyadhNow()}`,
   ];
   if (data.referenceId != null) {
@@ -64,6 +64,15 @@ export function buildText(data: ContactEmailInput): string {
     "تم الإرسال عبر نموذج التواصل في موقع ISG Advisory.",
   );
   return lines.join("\n");
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 export function buildHtml(data: ContactEmailInput): string {
@@ -84,15 +93,15 @@ export function buildHtml(data: ContactEmailInput): string {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
           <tr>
             <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0; color: #5d6d7e; font-weight: 600; width: 120px;">الاسم</td>
-            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;">${data.name}</td>
+            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;">${escapeHtml(data.name)}</td>
           </tr>
           <tr>
             <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0; color: #5d6d7e; font-weight: 600;">البريد</td>
-            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;"><a href="mailto:${data.email}" style="color: #c9a961;">${data.email}</a></td>
+            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;"><a href="mailto:${escapeHtml(data.email)}" style="color: #c9a961;">${escapeHtml(data.email)}</a></td>
           </tr>
           <tr>
             <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0; color: #5d6d7e; font-weight: 600;">مرحلة الشركة</td>
-            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;">${data.stage}</td>
+            <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0;">${escapeHtml(data.stage)}</td>
           </tr>
           <tr>
             <td style="padding: 0.75rem 0; border-bottom: 1px solid #e5eaf0; color: #5d6d7e; font-weight: 600;">وقت الاستلام</td>
@@ -104,7 +113,7 @@ export function buildHtml(data: ContactEmailInput): string {
         <div style="margin-bottom: 1.5rem;">
           <p style="margin: 0 0 0.5rem; color: #5d6d7e; font-weight: 600;">التحدي</p>
           <div style="padding: 1rem; background: #f6f8fa; border-radius: 12px; border: 1px solid #e5eaf0; line-height: 1.8;">
-            ${data.challenge.replace(/\n/g, "<br>")}
+            ${escapeHtml(data.challenge).replace(/\n/g, "<br>")}
           </div>
         </div>
         ` : `

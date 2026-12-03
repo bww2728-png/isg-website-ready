@@ -14,6 +14,10 @@ import {
   reasons,
   site,
   standards,
+  standardsNote,
+  executiveToneStatement,
+  integrityStatement,
+  regionalExpansion,
   stakeholders,
   team,
   teamModels,
@@ -90,8 +94,8 @@ export default function AboutPage() {
           <Reveal delay={80}>
             <div>
               <p className="lead">{site.descriptor}</p>
-              <div className="quote mt-6">{site.impression}</div>
-              <p className="note mt-4">{site.tone}</p>
+              <div className="quote mt-6">{executiveToneStatement.title} — {executiveToneStatement.text}</div>
+              <p className="note mt-4">{integrityStatement.title} {integrityStatement.text}</p>
             </div>
           </Reveal>
         </div>
@@ -100,8 +104,8 @@ export default function AboutPage() {
       <Section muted>
         <SectionHeading
           eyebrow="الحضور"
-          title="مقر وفرع قيد الافتتاح ومشاريع قائمة"
-          description="ثلاث نقاط حضور معلنة، ولكل نقطة دور محدد."
+          title={regionalExpansion.title}
+          description={regionalExpansion.text}
         />
         <div className="grid-2" style={{ alignItems: "center", gap: "2rem" }}>
           <Reveal>
@@ -303,8 +307,7 @@ export default function AboutPage() {
                 ))}
               </div>
               <p className="mt-4" style={{ marginBottom: 0 }}>
-                تُبنى الدورات على هذه الأطر: ISO 9001 للجودة، COSO 2013 للرقابة والمخاطر،
-                وIFRS للتقارير المالية.
+                {standardsNote}
               </p>
             </div>
           </Reveal>
