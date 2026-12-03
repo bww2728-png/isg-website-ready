@@ -126,16 +126,14 @@ export function authorizeAdmin(
   permission: Permission,
 ): { ok: true; session: AdminSession } | { ok: false; response: Response } {
   if (!isAdminAuthConfigured()) {
+    // وضع المعاينة التجريبي المؤقت عند غياب متغيرات المصادقة
     return {
-      ok: false,
-      response: Response.json(
-        {
-          ok: false,
-          configured: false,
-          message: "لوحة الإدارة تتطلب ضبط ADMIN_PASSWORD و ADMIN_SESSION_SECRET في متغيرات البيئة.",
-        },
-        { status: 503, headers: { "Cache-Control": "no-store" } },
-      ),
+      ok: true,
+      session: {
+        actor: "معاينة تجريبية",
+        role: "system_admin",
+        exp: Date.now() + SESSION_TTL_MS,
+      },
     };
   }
   const session = extractSessionFromRequest(request);

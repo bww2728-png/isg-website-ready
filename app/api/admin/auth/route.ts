@@ -12,7 +12,20 @@ import type { StaffRole } from "@/lib/assistant/types";
 export async function GET(request: Request) {
   const headers = { "Cache-Control": "no-store" };
   if (!isAdminAuthConfigured()) {
-    return Response.json({ ok: false, configured: false, authenticated: false }, { headers });
+    return Response.json(
+      {
+        ok: true,
+        configured: false,
+        demoMode: true,
+        authenticated: true,
+        session: {
+          actor: "معاينة تجريبية",
+          role: "system_admin",
+          exp: Date.now() + 8 * 60 * 60 * 1000,
+        },
+      },
+      { headers },
+    );
   }
   const session = extractSessionFromRequest(request);
   return Response.json(

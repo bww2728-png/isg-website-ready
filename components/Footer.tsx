@@ -27,6 +27,7 @@ export function Footer() {
             <span className="h-rule" />
             <Link href="/about">عن ISG</Link>
             <Link href="/industries">القطاعات</Link>
+            <Link href="/admin/assistant">لوحة التحكم (تجريبي)</Link>
           </div>
           <div>
             <h3>تواصل</h3>

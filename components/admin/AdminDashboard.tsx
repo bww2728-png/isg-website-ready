@@ -21,6 +21,7 @@ export function AdminDashboard() {
   const [authState, setAuthState] = useState<{
     loading: boolean;
     configured: boolean;
+    demoMode?: boolean;
     authenticated: boolean;
     actor?: string;
     role?: StaffRole;
@@ -71,6 +72,7 @@ export function AdminDashboard() {
     setAuthState({
       loading: false,
       configured: Boolean(data.configured),
+      demoMode: Boolean(data.demoMode),
       authenticated: Boolean(data.authenticated),
       actor: data.session?.actor,
       role: data.session?.role,
@@ -161,7 +163,7 @@ export function AdminDashboard() {
     return <div className="container" style={{ padding: "4rem 0" }}>جارٍ التحقق من الجلسة...</div>;
   }
 
-  if (!authState.configured) {
+  if (!authState.configured && !authState.demoMode) {
     return (
       <div className="container" style={{ padding: "4rem 0", maxWidth: "680px" }}>
         <div className="card accent-top">
@@ -222,16 +224,31 @@ export function AdminDashboard() {
             المستخدم: {authState.actor} ({authState.role})
           </p>
         </div>
-        <button
-          type="button"
-          className="button button-outline"
-          onClick={async () => {
-            await fetch("/api/admin/auth", { method: "DELETE" });
-            await checkAuth();
-          }}
-        >
-          تسجيل الخروج
-        </button>
+        {!authState.demoMode ? (
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={async () => {
+              await fetch("/api/admin/auth", { method: "DELETE" });
+              await checkAuth();
+            }}
+          >
+            تسجيل الخروج
+          </button>
+        ) : null}
+      </div>
+
+      <div
+        className="card"
+        role="note"
+        style={{
+          marginBottom: "1.5rem",
+          borderColor: "var(--gold)",
+          background: "rgba(201, 169, 97, 0.08)",
+        }}
+      >
+        <strong>عرض تجريبي للمعاينة فقط:</strong> هذه اللوحة ظاهرة ومرتبطة في القوائم العامة بشكل مؤقت
+        وتجريبي فقط، وذلك لحين تأكيد توافق الموقع مع رؤية الشركة وإغلاق الوصول العام وتفعيل الضبط الأمني النهائي.
       </div>
 
       <div className="flex wrap gap-sm" style={{ marginBottom: "1.5rem" }}>

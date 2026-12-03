@@ -254,6 +254,7 @@ export const navLinks = [
   { label: "القطاعات", href: "/industries" },
   { label: "الأعمال", href: "/case-studies" },
   { label: "عن ISG", href: "/about" },
+  { label: "لوحة التحكم (تجريبي)", href: "/admin/assistant" },
 ] as const;
 
 export const audienceStages = [
