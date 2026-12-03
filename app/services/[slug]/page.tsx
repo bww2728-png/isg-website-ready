@@ -54,7 +54,6 @@ export default async function ServicePage({
           slug: service.slug,
           title: service.title,
           promise: service.promise,
-          broader: service.broader,
         })}
       />
 
@@ -86,52 +85,18 @@ export default async function ServicePage({
         />
       </div>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading eyebrow="ماذا نقدم" title={service.marketing} />
-          <p className="lead">{service.broader}</p>
-          <h3 className="mt-6">{service.headline}</h3>
-          <div className="grid-4">
-            {service.outputs.map((output, index) => (
-              <Reveal key={output} delay={index * 70}>
-                <div className="card accent-top">
-                  <span className="mini-label">مخرج</span>
-                  <p className="mt-2" style={{ fontWeight: 600, color: "var(--navy-800)" }}>{output}</p>
-                </div>
-              </Reveal>
-            ))}
+      {service.scope.length > 0 ? (
+        <section className="section">
+          <div className="container">
+            <SectionHeading eyebrow="النطاق الرسمي" title="نطاق الخدمة" description={service.promise} />
+            <ul className="list-check mt-4" role="list">
+              {service.scope.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-          {/* النطاق الرسمي للخدمة — النقاط الحرفية كما وردت في الملف التعريفي 2026 (صفحة 7). */}
-          <h3 className="mt-6">النطاق الرسمي للخدمة</h3>
-          <ul className="list-check mt-4" role="list">
-            {service.scope.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section-muted">
-        <div className="container">
-          <SectionHeading eyebrow="الإطار" title="ما نحلّه / ما نقدمه / ما يتغيّر" />
-          {service.problems.map((problem, index) => (
-            <Reveal key={index} delay={index * 70} className="triple">
-              <div className="card">
-                <span className="mini-label">ما نحلّه</span>
-                <p>{problem.problem}</p>
-              </div>
-              <div className="card">
-                <span className="mini-label">ماذا نقدم</span>
-                <p>{problem.offer}</p>
-              </div>
-              <div className="card">
-                <span className="mini-label">ما يتغيّر</span>
-                <p>{problem.change}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* الجاهزية الاستثمارية تُعرض من investmentReadiness (صفحة 9) كي لا تتكرر المراحل والحدود مرتين. */}
       {service.slug === "investment-readiness"

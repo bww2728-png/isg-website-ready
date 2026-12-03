@@ -5,8 +5,7 @@
 import { site, toWaNumber } from "./content";
 
 export function baseUrl(): string {
-  // TODO(company-confirmation): النطاق الافتراضي غير مؤكد — بريد الملف من نطاق isgkw.com. يبقى قابلاً للتجاوز عبر NEXT_PUBLIC_SITE_URL.
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://isg-advisory.com").replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
 }
 
 export function organizationJsonLd() {
@@ -78,7 +77,7 @@ export function serviceJsonLd(arg: {
   slug: string;
   title: string;
   promise: string;
-  broader: string;
+  broader?: string;
 }) {
   return {
     "@context": "https://schema.org",

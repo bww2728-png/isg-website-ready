@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
       {
         source: "/api/:path*",
         headers: [
-          { key: "Access-Control-Allow-Origin", value: baseOrigin() },
+          ...(baseOrigin() ? [{ key: "Access-Control-Allow-Origin", value: baseOrigin() }] : []),
           { key: "Access-Control-Allow-Methods", value: "POST, OPTIONS" },
           { key: "Access-Control-Allow-Headers", value: "Content-Type" },
           { key: "Access-Control-Max-Age", value: "600" },
@@ -72,11 +72,12 @@ const nextConfig: NextConfig = {
 };
 
 function baseOrigin(): string {
-  const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://isg-advisory.com";
+  const url = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  if (!url) return "";
   try {
     return new URL(url).origin;
   } catch {
-    return "https://isg-advisory.com";
+    return "";
   }
 }
 

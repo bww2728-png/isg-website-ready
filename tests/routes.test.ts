@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as React from "react";
-import { services, insightsArticles } from "../lib/content";
+import { services } from "../lib/content";
 
 /**
  * ملاحظة بيئة التشغيل: tsconfig يستخدم `jsx: preserve` (وهو ما يتوقعه Next)، بينما
@@ -21,16 +21,4 @@ test("app/services/[slug] generateStaticParams matches the services slugs", asyn
     "static params must cover every service slug exactly once",
   );
   assert.equal(new Set(params.map((p) => p.slug)).size, params.length, "duplicate service slug in params");
-});
-
-test("app/insights/[slug] generateStaticParams matches the published article slugs", async () => {
-  const mod = await import("../app/insights/[slug]/page");
-  const params = mod.generateStaticParams();
-
-  assert.deepEqual(
-    params.map((p) => p.slug).sort(),
-    insightsArticles.map((a) => a.slug).sort(),
-    "static params must cover every published article slug exactly once",
-  );
-  assert.equal(new Set(params.map((p) => p.slug)).size, params.length, "duplicate article slug in params");
 });

@@ -187,7 +187,7 @@ export default function ContactForm() {
           onChange={(event) => setField("consent", event.target.checked)}
         />
         <span>
-          أوافق على معالجة بياناتي وفق <Link href="/privacy-policy">سياسة الخصوصية</Link>.
+          أوافق على معالجة بياناتي لغرض الرد على طلبي فقط.
         </span>
       </label>
       {errors.consent ? <p className="form-error" role="alert" id="contact-consent-error">{errors.consent}</p> : null}

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description:
     "ISG شريك استشاري لهيكلة الشركات وتطوير أعمالها وتحولها الرقمي والمالي، نقدّم الاستشارات الإدارية وتطوير الأعمال والاستشارات المالية، ونرفع كفاءة الأعمال بالنظم الحديثة والذكاء الاصطناعي، ونؤهل الشركات للنمو والاستثمار.",
-  metadataBase: new URL(baseUrl()),
+  metadataBase: baseUrl() ? new URL(baseUrl()) : undefined,
   alternates: { canonical: "/" },
   openGraph: {
     title: "ISG | بوابة الحلول المبتكرة",

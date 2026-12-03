@@ -9,6 +9,12 @@ import {
   regionalExpansion,
   services,
   pillars,
+  philosophy,
+  challenges,
+  stakeholders,
+  reasons,
+  nextSteps,
+  nextStepsIntro,
   journey,
   audiences,
   sectors,
@@ -19,7 +25,6 @@ import {
   caseStudyAxes,
   deliverableCategories,
   internalAudit,
-  insightsArticles,
   team,
   values,
   ctas,
@@ -147,16 +152,14 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["مالي", "تقارير", "سيوله", "ربحيه", "موازنه", "تدفقات", "مؤشرات ماليه", "مجلس اداره"],
     paragraphs: [
       `${cfo.title} — ${cfo.promise}`,
-      cfo.marketing,
-      cfo.broader,
-      `المخرجات: ${cfo.outputs.join("، ")}.`,
+      `النطاق: ${cfo.scope.join("، ")}.`,
     ],
-    links: [serviceLink(cfo.slug), { label: "مقال: متى تحتاج الشركة إلى CFO خارجي؟", href: "/insights/external-cfo" }],
+    links: [serviceLink(cfo.slug)],
     chips: [
       { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
       { label: "ما باقي الخدمات؟", message: "ما هي خدماتكم؟" },
     ],
-    details: cfo.problems.map((p) => `${p.problem}: ${p.offer} — النتيجة: ${p.change}.`),
+    details: cfo.scope,
   },
   {
     id: "service-restructuring",
@@ -165,8 +168,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["هوامش", "تكاليف", "تسعير", "تسريب", "كفاءه", "نموذج تشغيلي", "مصروفات"],
     paragraphs: [
       `${restructuring.title} — ${restructuring.promise}`,
-      restructuring.marketing,
-      `المخرجات: ${restructuring.outputs.join("، ")}.`,
+      `النطاق: ${restructuring.scope.join("، ")}.`,
     ],
     links: [serviceLink(restructuring.slug)],
     chips: [
@@ -177,7 +179,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
       ...restructuring.blocks
         .filter((b) => b.kind === "phases")
         .flatMap((b) => [b.intro, ...b.items.map((i) => `${i.title}: ${i.text}`)]),
-      ...restructuring.problems.map((p) => `${p.problem}: ${p.offer} — النتيجة: ${p.change}.`),
+      ...restructuring.scope,
     ],
   },
   {
@@ -187,9 +189,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["فرق", "قدرات", "محاسبه", "موازنات", "قراءه التقارير", "تدريب الموظفين"],
     paragraphs: [
       `${training.title} — ${training.promise}`,
-      training.marketing,
-      training.broader,
-      `المخرجات: ${training.outputs.join("، ")}.`,
+      `النطاق: ${training.scope.join("، ")}.`,
     ],
     links: [serviceLink(training.slug)],
     chips: [
@@ -199,7 +199,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
       ...training.blocks
         .filter((b) => b.kind === "audiences")
         .flatMap((b) => b.items.map((i) => `${i.title}: ${i.text}`)),
-      ...training.problems.map((p) => `${p.problem}: ${p.offer} — النتيجة: ${p.change}.`),
+      ...training.scope,
     ],
   },
   {
@@ -209,11 +209,9 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["نموذج مالي", "تقييم", "تفاوض", "عروض", "فرصه", "مستثمرين"],
     paragraphs: [
       `${investment.title} — ${investment.promise}`,
-      investment.marketing,
-      investment.broader,
-      `المخرجات: ${investment.outputs.join("، ")}.`,
+      `النطاق: ${investment.scope.join("، ")}.`,
     ],
-    links: [serviceLink(investment.slug), { label: "إخلاء المسؤولية الاستثمارية", href: "/investment-disclaimer" }],
+    links: [serviceLink(investment.slug)],
     chips: [
       { label: "مراحل الخدمة؟", message: "ما هي مراحل خدمة الجاهزية الاستثمارية؟" },
       { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
@@ -222,7 +220,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
       ...investment.blocks
         .filter((b) => b.kind === "stages")
         .flatMap((b) => [b.note, ...b.items.map((i) => `${i.title}: ${i.text}`)]),
-      ...investment.problems.map((p) => `${p.problem}: ${p.offer} — النتيجة: ${p.change}.`),
+      ...investment.scope,
     ],
   },
   {
@@ -251,10 +249,9 @@ export const knowledgeBase: KnowledgeEntry[] = [
     weak: ["ملف", "مستثمر", "صفقه", "شراكه", "فحص"],
     paragraphs: [
       `${services[5].title} — ${services[5].promise}`,
-      `النطاق: ${services[5].scope.join("، ")}.`,
-      services[5].broader,
+      services[5].promise,
     ],
-    links: [serviceLink(services[5].slug), { label: "إخلاء المسؤولية الاستثمارية", href: "/investment-disclaimer" }],
+    links: [serviceLink(services[5].slug)],
     chips: [{ label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" }],
   },
   {
@@ -321,26 +318,13 @@ export const knowledgeBase: KnowledgeEntry[] = [
     ],
   },
   {
-    id: "assessment",
-    title: "أداة التقييم الذاتي",
-    strong: ["تقييم ذاتي", "اداه التقييم", "التقييم الذاتي", "تشخيص ذاتي", "اختبر شركتي", "التقييم"],
-    weak: ["تقييم", "تشخيص", "اداه", "اختبار"],
-    paragraphs: [
-      "أداة التقييم الذاتي: 15 سؤالاً تغطي أربعة محاور — المحور المالي، والعمليات، والفريق، والجاهزية للاستثمار.",
-      "النتيجة فورية وتحدد الشريحة التي تمثلها شركتك مع توصيات محددة لكل محور، وتنتهي بخطوة عملية تربطك بالخدمة المناسبة.",
-      "الأداة مجانية، ولا تحفظ أي بيانات تُدخلها.",
-    ],
-    links: [{ label: "ابدأ التقييم الآن", href: "/tools/self-assessment" }],
-    chips: [{ label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" }],
-  },
-  {
     id: "industries",
     title: "القطاعات",
     strong: ["قطاعات", "قطاع", "مجالات", "صناعات", "تخدمون من"],
     weak: ["صحه", "تجزئه", "اغذيه", "تقنيه", "تصنيع", "عائليه", "مستشفيات", "مطاعم", "منتجات طبيعيه", "اعلام", "انتاج فني"],
     paragraphs: [
       "نعمل في القطاعات التالية، والتدخل يُصمّم حسب الأولوية لا حسب القطاع:",
-      ...sectors.map((s) => `${s.name}: ${s.note}`),
+      ...sectors.map((s) => s.name),
       "ملف 2026 يذكر «13 قطاعاً في النماذج المعروضة» بينما يسرد 14 تصنيفاً؛ لذلك لا نعرض إجمالياً للقطاعات في الموقع ولا في هذا المساعد حتى تأكيد الشركة.",
     ],
     links: [{ label: "صفحة القطاعات", href: "/industries" }],
@@ -355,7 +339,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
       "نعمل مع الملاك والإدارات في أربع مراحل، ولكل مرحلة تركيز مختلف:",
       ...audiences.map((a) => `${a.title}: ${a.need} — ${a.service}`),
     ],
-    links: [{ label: "حدد مرحلة شركتك بالتقييم", href: "/tools/self-assessment" }],
+    links: [{ label: "تواصل معنا", href: "/contact" }],
   },
   {
     id: "team",
@@ -412,20 +396,6 @@ export const knowledgeBase: KnowledgeEntry[] = [
     links: [{ label: "الخدمات والمخرجات", href: "/services" }],
   },
   {
-    id: "articles",
-    title: "الرؤى والمقالات",
-    strong: ["مقالات", "الرؤى", "محتوى", "اقرا", "مقال"],
-    weak: ["رؤى", "نصائح"],
-    paragraphs: [
-      "الرؤى قسم محتوى تشرح فيه كل قطعة فكرة واحدة وتنتهي بخطوة عملية. المقالات المتاحة الآن:",
-      ...insightsArticles.map((a) => `${a.title} (${a.readingTime})`),
-    ],
-    links: [
-      ...insightsArticles.map((a) => ({ label: a.title, href: `/insights/${a.slug}` })),
-      { label: "كل الرؤى", href: "/insights" },
-    ],
-  },
-  {
     id: "confidentiality",
     title: "السرية والخصوصية",
     strong: ["سريه", "خصوصيه", "بياناتي", "حمايه البيانات", "متابته"],
@@ -434,7 +404,6 @@ export const knowledgeBase: KnowledgeEntry[] = [
       confidentialityRule,
       "بيانات نموذج التواصل تُستخدم للرد على طلبك فقط، ولا تُشارك مع أي طرف ثالث. التفاصيل في سياسة الخصوصية.",
     ],
-    links: [{ label: "سياسة الخصوصية", href: "/privacy-policy" }],
   },
   {
     id: "method",
@@ -447,6 +416,56 @@ export const knowledgeBase: KnowledgeEntry[] = [
     ],
     links: [{ label: "الخدمات", href: "/services" }],
     chips: [{ label: "ما خدماتكم؟", message: "ما هي خدماتكم؟" }],
+  },
+  {
+    id: "philosophy",
+    title: "فلسفة العمل الرباعية",
+    sourceRef: "ISG Company Profile 2026 — صفحتان 1 و2",
+    strong: ["فلسفة العمل", "فلسفتنا", "التشخيص", "التأهيل", "التدريب", "التمكين"],
+    weak: ["كيف تبدأون", "فلسفة", "منهجية"],
+    paragraphs: [
+      "فلسفتنا: من المالك إلى كل مستويات الهيكل الوظيفي:",
+      ...philosophy.map((p, i) => `0${i + 1} ${p.title}: ${p.text}`),
+    ],
+    links: [{ label: "عن ISG", href: "/about" }],
+  },
+  {
+    id: "challenges-stakeholders",
+    title: "التحديات وأصحاب المصلحة",
+    sourceRef: "ISG Company Profile 2026 — صفحتا 4 و5",
+    strong: ["التحديات", "متى نتدخل", "أصحاب المصلحة", "مع من نعمل داخل الشركة", "علامات"],
+    weak: ["أرقام متأخرة", "اجتهاد", "مجلس الإدارة", "المالك", "الإدارة التنفيذية"],
+    paragraphs: [
+      "حين تنمو الشركة أسرع من أنظمتها — أربع علامات نراها كثيراً:",
+      ...challenges.map((c, i) => `0${i + 1} ${c.title}: ${c.text}`),
+      "مع من نعمل داخل الشركة:",
+      ...stakeholders.map((s) => `${s.title}: ${s.text}`),
+    ],
+    links: [{ label: "عن ISG", href: "/about" }],
+  },
+  {
+    id: "reasons",
+    title: "أربعة أسباب لاختيار ISG",
+    sourceRef: "ISG Company Profile 2026 — صفحة 17",
+    strong: ["لماذا تختارنا", "لماذا ISG", "أسباب", "مميزاتكم", "ليش نختاركم"],
+    weak: ["ميزة", "فرق", "ثقة", "تنفيذ"],
+    paragraphs: [
+      "أربعة أسباب تجعل الشركات تعمل معنا:",
+      ...reasons.map((r) => `${r.title}: ${r.text}`),
+    ],
+    links: [{ label: "عن ISG", href: "/about" }],
+  },
+  {
+    id: "next-steps",
+    title: "الخطوة التالية والجلسة الأولى",
+    sourceRef: "ISG Company Profile 2026 — صفحة 18",
+    strong: ["الخطوة التالية", "الجلسة الأولى", "جلسة تشخيص", "كيف نبدأ", "أول خطوة"],
+    weak: ["بداية", "تشخيص أولية", "أولويات"],
+    paragraphs: [
+      nextStepsIntro,
+      ...nextSteps.map((s, i) => `0${i + 1} ${s.title}`),
+    ],
+    links: [{ label: "تواصل معنا", href: "/contact" }],
   },
 ];
 

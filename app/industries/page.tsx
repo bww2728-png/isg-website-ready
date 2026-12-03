@@ -54,10 +54,7 @@ export default function IndustriesPage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 275px"
                   />
                   <div style={{ padding: "1.15rem 1.25rem 1.35rem" }}>
-                    <h3 style={{ marginTop: 0 }}>{sector.name}</h3>
-                    <p className="note" style={{ marginBottom: 0 }}>
-                      {sector.note}
-                    </p>
+                    <h3 style={{ margin: 0 }}>{sector.name}</h3>
                   </div>
                 </div>
               </Reveal>

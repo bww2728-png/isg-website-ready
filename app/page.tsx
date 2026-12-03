@@ -3,12 +3,11 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import {
   site,
-  supportElements,
   confidentialityRule,
   caseStudyAxes,
   philosophy,
   challenges,
-  challengeRole,
+  challengesStatement,
   pillars,
   audiences,
   services,
@@ -138,10 +137,12 @@ export default function Home() {
                   {site.heroBadge}
                 </h2>
                 <ul className="hero-card-list">
-                  {supportElements.map((item) => (
-                    <li key={item}>
-                      <Icon name="check" size={16} />
-                      <span>{item}</span>
+                  {philosophy.map((step, index) => (
+                    <li key={step.title}>
+                      <span aria-hidden="true" style={{ color: "var(--gold-soft)", fontWeight: 700, minWidth: "1.6rem" }}>
+                        0{index + 1}
+                      </span>
+                      <span>{step.title}</span>
                     </li>
                   ))}
                 </ul>
@@ -184,7 +185,7 @@ export default function Home() {
       <Section id="philosophy">
         <SectionHeading
           eyebrow="فلسفتنا"
-          title="من التشخيص إلى التمكين"
+          title="من المالك إلى كل مستويات الهيكل الوظيفي"
           description="نبني الشركة من مصدر المشكلة، ثم ننقل القدرة إلى فريقها حتى تستمر بعدنا."
         />
         <div className="grid-4">
@@ -221,8 +222,7 @@ export default function Home() {
                   className="media-frame--hover"
                 />
                 <div style={{ padding: "1.05rem 1.2rem 1.25rem" }}>
-                  <h3 style={{ fontSize: "1.05rem", margin: "0 0 0.4rem" }}>{sector.name}</h3>
-                  <p style={{ fontSize: "0.85rem" }}>{sector.note}</p>
+                  <h3 style={{ fontSize: "1.05rem", margin: 0 }}>{sector.name}</h3>
                 </div>
               </article>
             </Reveal>
@@ -240,20 +240,22 @@ export default function Home() {
       {/* 3ب — التحديات التي نراها ودور ISG في العملية (المصدر: صفحة 5) */}
       <Section id="challenges" muted>
         <SectionHeading
-          eyebrow="التحديات"
-          title="ما نراه في الشركات قبل أن نبدأ"
+          eyebrow="التحدي"
+          title="حين تنمو الشركة أسرع من أنظمتها."
+          description="أربع علامات نراها كثيراً لدى الشركات في مرحلة النمو، وغالباً ما تظهر معاً."
         />
         <div className="grid-2">
           {challenges.map((item, index) => (
             <Reveal key={item.title} delay={index * 70}>
               <div className="card">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <h3 style={{ marginBottom: 0 }}>{item.title}</h3>
               </div>
             </Reveal>
           ))}
         </div>
-        <p className="lead mt-6" style={{ maxWidth: "52rem" }}>{challengeRole}</p>
+        <div className="quote mt-6" style={{ maxWidth: "52rem" }}>
+          <strong>{challengesStatement.title}</strong> — {challengesStatement.text}
+        </div>
       </Section>
 
       {/* 4 — الخدمات: صورة + رقم + وعد لكل وحدة خدمية */}
@@ -406,8 +408,7 @@ export default function Home() {
             <Reveal key={item.title} delay={index * 90}>
               <div className="card accent-top">
                 <span className="number">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <h3 style={{ marginBottom: 0 }}>{item.title}</h3>
               </div>
             </Reveal>
           ))}

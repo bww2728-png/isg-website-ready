@@ -655,7 +655,6 @@ export function respondWithContext(
         `مراجعة أخيرة: الاسم «${state.lead.name}»، البريد «${state.lead.email}»، المرحلة «${stage}».`,
         "بالموافقة يُرسل طلبك إلى فريق ISG للتواصل معك، وتسري عليك سياسة الخصوصية.",
       ],
-      links: [{ label: "سياسة الخصوصية", href: "/privacy-policy" }],
       chips: [
         { label: "أوافق وأرسل الطلب", message: "اوافق وارسل الطلب" },
         { label: "تعديل البيانات", message: "تعديل البيانات" },
@@ -785,7 +784,7 @@ export function respondWithContext(
       ],
       links: [
         { label: `صفحة ${service.title}`, href: `/services/${service.slug}` },
-        { label: "أداة التقييم الذاتي", href: "/tools/self-assessment" },
+        { label: "تواصل معنا", href: "/contact" },
       ],
       chips: [
         { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },
@@ -935,7 +934,7 @@ export function respondWithContext(
     }
     if (FOLLOWUP_OUTPUTS.test(normalized) && currentService) {
       return {
-        paragraphs: [`مخرجات «${currentService.title}» المعتمدة:`, ...currentService.outputs],
+        paragraphs: [`نطاق «${currentService.title}» المعتمد:`, ...(currentService.scope.length ? currentService.scope : [currentService.promise])],
         links: [{ label: currentService.title, href: `/services/${currentService.slug}` }],
         chips: [
           { label: "اطلب جلسة تشخيصية", message: "أريد جلسة تشخيصية" },

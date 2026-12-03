@@ -181,7 +181,7 @@ export default function AboutPage() {
                   <h3 style={{ marginTop: 0 }}>{member.name}</h3>
                   <span className="mini-label">{member.role}</span>
                   <p className="note mt-2" style={{ marginBottom: 0 }}>
-                    {member.city} · {member.experience} خبرة
+                    {member.city} · {member.experience}
                   </p>
                   {/* التركيز المهني — المصدر: صفحة 16 */}
                   <p className="note mt-2" style={{ marginBottom: 0 }}>
@@ -316,11 +316,6 @@ export default function AboutPage() {
               <span className="mini-label">الحدود المهنية</span>
               <h3>ما لا نقدّمه</h3>
               <p>{professionalLimits}</p>
-              <div className="mt-4">
-                <ButtonLink href="/investment-disclaimer" variant="outline" icon="arrow-left">
-                  إخلاء المسؤولية الاستثماري
-                </ButtonLink>
-              </div>
             </div>
           </Reveal>
         </div>

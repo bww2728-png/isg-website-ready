@@ -27,10 +27,6 @@ export function Footer() {
             <span className="h-rule" />
             <Link href="/about">عن ISG</Link>
             <Link href="/industries">القطاعات</Link>
-            <Link href="/insights">الرؤى والمحتوى</Link>
-            <Link href="/tools/self-assessment">التقييم الذاتي</Link>
-            <Link href="/privacy-policy">سياسة الخصوصية</Link>
-            <Link href="/investment-disclaimer">بيان الإخلاء الاستثماري</Link>
           </div>
           <div>
             <h3>تواصل</h3>

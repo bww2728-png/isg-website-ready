@@ -99,7 +99,7 @@ test("serviceJsonLd.areaServed matches the presence list and excludes the UAE", 
     slug: service.slug,
     title: service.title,
     promise: service.promise,
-    broader: service.broader,
+    broader: service.promise,
   });
   assert.deepEqual(data.areaServed, expectedArea);
   assertNoUae(collectAreaServed(data), "serviceJsonLd");

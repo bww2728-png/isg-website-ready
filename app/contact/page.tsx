@@ -16,25 +16,6 @@ export const metadata: Metadata = {
 /** رابط اتصال من الأرقام المعتمدة في site.phones — بلا كتابة أرقام يدوياً. */
 const telHref = (value: string) => `tel:${value.replace(/[^\d+]/g, "")}`;
 
-const pathways = [
-  {
-    title: "اجتماع استشاري",
-    text: "اجتماع قصير لمناقشة الوضع العام وتحديد الاتجاه.",
-  },
-  {
-    title: "تقييم الوضع",
-    text: "تقييم أولي للخطوة الأعلى أثراً على شركتك.",
-  },
-  {
-    title: "جلسة تشخيصية",
-    text: "للشركات التي تمر بضغط أو تعثر للوصول للجذر.",
-  },
-  {
-    title: "جاهزية استثمارية",
-    text: "لتأهيل وعرض الفرصة أمام المستثمر.",
-  },
-];
-
 export default function ContactPage() {
   return (
     <>
@@ -64,16 +45,7 @@ export default function ContactPage() {
         <div className="contact-grid">
           <Reveal>
             <div>
-              <SectionHeading eyebrow="البداية" title="مسارات للحوار الأول" />
-              <div className="contact-paths">
-                {pathways.map((path) => (
-                  <div className="card" key={path.title}>
-                    <span className="mini-label">{path.title}</span>
-                    <p className="mt-2" style={{ marginBottom: 0 }}>{path.text}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="note mt-6">{nextStepsIntro}</p>
+              <SectionHeading eyebrow="الخطوة التالية" title={nextStepsIntro} />
               <ol role="list" style={{ margin: "0.75rem 0 0", paddingInlineStart: 0, listStyle: "none", display: "grid", gap: "0.35rem" }}>
                 {nextSteps.map((step, i) => (
                   <li key={step.title} className="note">
